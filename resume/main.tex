@@ -107,7 +107,7 @@
 \titleformat{\section}{
   \vspace{0pt}\scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule]
-\titlespacing*{\section}{0pt}{1.5ex}{1ex}
+\titlespacing*{\section}{0pt}{1ex}{0.6ex}
 
 % ------------------------------------------------------------------------------------
 % CUSTOM COMMANDS
@@ -146,9 +146,9 @@
 \renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
 \renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\circ$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=1mm]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=0mm,parsep=0pt,topsep=1pt]}
 \newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1mm, rightmargin=2ex]}
-\newcommand{\resumeItemListStart}{\vspace{-1.5mm}\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=1pt,topsep=0pt,parsep=0mm,partopsep=0mm]}
+\newcommand{\resumeItemListStart}{\vspace{-1.5mm}\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=0pt,topsep=0pt,parsep=0mm,partopsep=0mm]}
 
 
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
@@ -216,6 +216,16 @@
 % ------------------------------------------------------------------------------------
 \section{\textbf{Projects}}
 \resumeSubHeadingListStart
+
+\resumeProject
+  {Just a Thanks}
+  {Tech Stack: React, TypeScript, TanStack Start}
+  {[\href{https://justathanks.com/}{\textcolor{darkblue}{Website }{\faGlobe}}]}
+  {}
+\resumeItemListStart
+  \item Built a page where creators can receive thank-you notes and one-time tips through one link.
+  \item Creators can sell downloads, offer memberships, set goals, and show thank-you alerts on live streams.
+\resumeItemListEnd
 
 \resumeProject
   {ghdeck - GitHub Terminal Dashboard \normalfont{\textit{}}}
@@ -428,6 +438,6 @@
 
 \vfill
 \begin{center}
-    \footnotesize\textcolor{graytext}{Last Updated: October 21, 2026. The latest version can be found at \href{https://jitendravjh.in/resume/}{jitendravjh.in/resume}}
+    \footnotesize\textcolor{graytext}{Last Updated: December 8, 2026. The latest version can be found at \href{https://jitendravjh.in/resume/}{jitendravjh.in/resume}}
 \end{center}
 \end{document}
