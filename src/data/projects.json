@@ -1,5 +1,18 @@
 [
   {
+    "id": "justathanks",
+    "title": "Just a Thanks",
+    "description": "A thanks page for creators. 💛 Share one link in your bio. People can use it to send you a note and a one-time tip. You can also offer memberships, sell downloads, and show progress toward a goal.",
+    "year": 2026,
+    "status": "Live",
+    "authors": ["jitendra-verma"],
+    "tech": "React, TypeScript, TanStack Start",
+    "links": [
+      { "label": "Visit Just a Thanks", "href": "https://justathanks.com/" },
+      { "label": "Read the story", "href": "/blog/justathanks/" }
+    ]
+  },
+  {
     "id": "ghdeck",
     "title": "ghdeck - GitHub Terminal Dashboard",
     "description": "All your GitHub PRs and issues in one terminal list, newest first, with the status of each on its row: conflicting, changes requested, CI failing, or waiting on your review. One GraphQL query fetches PRs and issues already interleaved and sorted, so a full sync of 130 items costs about 18 of the 5,000 hourly rate-limit points, and notifications are polled with If-Modified-Since so a quiet minute is free. A SQLite cache opens it instantly while a sync runs in the background, bot comments collapse to one line, and pressing u shows anyone else's work the same way. Ships for macOS, Linux and Windows through Homebrew, install scripts and cargo.",
