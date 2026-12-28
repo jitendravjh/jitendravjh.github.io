@@ -1,7 +1,8 @@
 ---
 title: 'Building SecureVault: AES-256 and Native Platform Channels in Flutter'
-description: 'How I built a privacy vault that disguises itself as ordinary utility apps - with real AES-256 encryption, a panic password, and native tricks like dynamic app-icon switching.'
+description: 'How a privacy vault disguises itself as ordinary utility apps, with AES-256 encryption, decoy vaults, and a launcher icon that changes to match.'
 pubDate: '2025-02-12'
+updatedDate: '2026-12-28'
 authors:
   - jitendra-verma
 toc: true
@@ -11,89 +12,74 @@ tags:
   - mobile
 ---
 
-SecureVault is a privacy vault with a twist: from the outside it looks like four boring utility apps (a calculator, a clock, and so on), but behind the right password it opens into an encrypted store for your private files. This post walks through the two pieces I found most interesting to build - **client-side AES-256 encryption** and the **native platform-channel tricks** that make the disguise convincing.
+SecureVault is a privacy vault with a twist: from the outside it looks like one of four ordinary apps (a calculator, a notes app, a clock or a mood journal), but the right PIN opens an encrypted store for your photos, videos and notes. This post walks through the two pieces I found most interesting: **encryption on the device** and the **native platform channel** that makes the disguise convincing.
 
 ## Why encrypt on the device
 
-The whole point of a vault is that nobody - not even a stolen-phone thief with a backup tool - can read your files without the key. That means encryption has to happen on the device, with a key derived from the user's password and never stored in plaintext.
+The point of a vault is that someone holding a copy of your files still can't open them without the PIN. So files are encrypted with AES-256 on the phone, and they never leave it unless you make a backup yourself.
 
 <div class="callout" data-callout="warning">
-  <p><strong>Security note:</strong> never roll your own crypto primitives. SecureVault uses vetted AES-256 in GCM mode; I only wrote the glue around it.</p>
+  <p><strong>Security note:</strong> never write your own cipher. SecureVault uses AES from an existing Dart package and only adds the code around it.</p>
 </div>
 
-## Deriving a key from the password
+## From a PIN to a key
 
-The password never becomes the key directly. I run it through a key-derivation function with a per-vault salt, so two users with the same password still get different keys:
+The PIN is never used as the key directly. It goes through a key derivation step together with a random salt that is made once on each phone. The same PIN on two phones gives two different keys.
 
-```dart
-import 'package:cryptography/cryptography.dart';
+Every file also gets its own random IV, which is stored in front of the encrypted bytes. Two copies of the same photo look nothing alike once they are encrypted.
 
-Future<SecretKey> deriveKey(String password, List<int> salt) async {
-  final pbkdf2 = Pbkdf2(
-    macAlgorithm: Hmac.sha256(),
-    iterations: 120000,
-    bits: 256,
-  );
-  return pbkdf2.deriveKey(
-    secretKey: SecretKey(utf8.encode(password)),
-    nonce: salt,
-  );
-}
-```
+## The disguise: changing the launcher icon
 
-Encrypting a file is then a matter of generating a fresh nonce and letting the AES-GCM algorithm authenticate the ciphertext:
+Flutter can't change a launcher icon by itself, because that belongs to the platform. A **platform channel** lets the Dart code ask Kotlin to do it. This is a simplified version of the Dart side:
 
 ```dart
-Future<SecretBox> encryptBytes(List<int> data, SecretKey key) async {
-  final algorithm = AesGcm.with256bits();
-  return algorithm.encrypt(data, secretKey: key);
-}
+static const _channel = MethodChannel('disguise');
+
+Future<void> setDisguise(String id) =>
+    _channel.invokeMethod('setDisguise', {'id': id});
 ```
 
-## The disguise: dynamic app-icon switching
-
-Flutter alone can't change a launcher icon at runtime - that's a platform feature. So I reached for **Platform Channels** to call into Kotlin (Android) and Swift (iOS). On Android, each disguise is an `activity-alias` that I enable or disable:
-
-```dart
-static const _channel = MethodChannel('securevault/icon');
-
-Future<void> switchIcon(String aliasName) async {
-  await _channel.invokeMethod('switchIcon', {'alias': aliasName});
-}
-```
+On Android, each disguise is an `activity-alias` in the manifest, with its own name and icon. Switching means enabling one alias and disabling the rest:
 
 ```kotlin
-"switchIcon" -> {
-    val pm = context.packageManager
-    pm.setComponentEnabledSetting(
-        ComponentName(context, result.alias),
-        PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+fun setEnabled(name: String, enabled: Boolean) {
+    packageManager.setComponentEnabledSetting(
+        ComponentName(packageName, name),
+        if (enabled) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+        else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
         PackageManager.DONT_KILL_APP,
     )
 }
 ```
 
 <div class="callout" data-callout="tip">
-  <p><strong>Tip:</strong> keep exactly one alias enabled at a time, or Android shows duplicate launcher entries. I disable the others in the same call.</p>
+  <p><strong>Order matters:</strong> enable the new alias before you disable the old one, so the app always has an entry in the launcher.</p>
 </div>
 
-## Panic password and auto-lock
+Timing matters too. Swapping the icon while the app is on screen can close it, so the app waits and makes the change after you leave.
 
-A second password - the *panic password* - opens a decoy vault with harmless content, so you can hand over the phone under pressure without revealing the real data. Auto-lock listens to the app lifecycle and clears the in-memory key the moment the app goes to the background:
+## Decoy vaults and auto-lock
+
+Every vault has its own PIN, and one vault can make others. A decoy vault with harmless content gives you something to open if someone insists on seeing inside.
+
+By default the vault locks as soon as you leave the app, and you can choose a longer delay in settings. Locking drops the key from the app's state and deletes any decrypted temporary files:
 
 ```dart
-@override
-void didChangeAppLifecycleState(AppLifecycleState state) {
-  if (state == AppLifecycleState.paused) {
-    VaultSession.instance.lock(); // wipes the derived key from memory
+void onLeft() {
+  if (autoLockSeconds == 0) {
+    lock();
+  } else {
+    leftAt = DateTime.now(); // checked again when the app comes back
   }
 }
 ```
 
+There is one exception. Opening the camera, a file picker or a share sheet also sends the app to the background, so those don't lock the vault.
+
 ## Takeaways
 
-- Encryption belongs on the device; the key should live only in memory and only while the vault is open.
-- Platform Channels are the bridge whenever Flutter needs something only the OS can do - icon switching, the iOS Screen Time API, screenshot prevention.
-- A good disguise is as much UX as it is engineering.
+- Encrypt on the device, and keep the key only while the vault is open.
+- Platform channels are the way in whenever Flutter needs something only the operating system can do.
+- A good disguise is as much UX as it is engineering. Each one has to work as a real app.
 
-If you want to try it, SecureVault is on the Play Store - and I'm always happy to talk Flutter security.
+If you want to try it, SecureVault is on the [Play Store](https://play.google.com/store/apps/details?id=com.shravangoswami.securevault).
