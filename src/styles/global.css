@@ -694,6 +694,12 @@ pre.block, .prose pre {
   .compact .cell .links { grid-column: 1 / -1; }
   .compact .cell p { grid-column: 1 / -1; font-size: 0.88rem; line-height: 1.5; }
   .compact .more { display: none; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-col { padding: 18px 22px; gap: 10px; }
+  .footer-col + .footer-col { border-top: 1px solid color-mix(in srgb, var(--footer-text) 18%, transparent); }
+  .footer-col:nth-child(3) { border-left: 1px solid color-mix(in srgb, var(--footer-text) 18%, transparent); }
+  .footer-about, .footer-col:last-child { grid-column: 1 / -1; }
+  .footer-col:last-child ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 11px 12px; }
 }
 
 @media (min-width: 640px) {
