@@ -31,7 +31,8 @@ export type SocialIcon =
   | 'github'
   | 'linkedin'
   | 'twitter'
-  | 'instagram';
+  | 'instagram'
+  | 'medium';
 
 export const SOCIAL_LINKS: ReadonlyArray<{
   label: string;
@@ -57,6 +58,11 @@ export const SOCIAL_LINKS: ReadonlyArray<{
     label: 'Instagram',
     href: 'https://instagram.com/jitendravjh',
     icon: 'instagram',
+  },
+  {
+    label: 'Medium',
+    href: 'https://medium.com/@jitendravjh',
+    icon: 'medium',
   },
   {
     label: 'Email',
