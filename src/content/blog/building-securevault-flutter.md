@@ -1,7 +1,7 @@
 ---
 title: 'Building SecureVault: AES-256 and Native Platform Channels in Flutter'
 description: 'How a privacy vault disguises itself as ordinary utility apps, with AES-256 encryption, decoy vaults, and a launcher icon that changes to match.'
-pubDate: '2025-02-12'
+pubDate: '2026-01-18'
 updatedDate: '2026-12-28'
 authors:
   - jitendra-verma
