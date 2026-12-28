@@ -45,6 +45,12 @@ const selectedWork: { title: string; tag: string; desc: string; id: string }[] =
 
 const contributions: { title: string; role: string; desc: string; href: string }[] = [
 	{
+		title: 'Omi',
+		href: 'https://github.com/BasedHardware/omi/pulls?q=is:pr+author:jitendravjh+is:merged',
+		role: 'Contributor',
+		desc: 'Fixed bugs across the Python backend, the React web app and the Flutter app of an AI wearable, in 41 merged pull requests.',
+	},
+	{
 		title: 'JuliaEarth · CoordRefSystems.jl',
 		href: 'https://github.com/JuliaEarth/CoordRefSystems.jl/pulls?q=author:jitendravjh',
 		role: 'Contributor',
@@ -54,7 +60,7 @@ const contributions: { title: string; role: string; desc: string; href: string }
 		title: 'JuliaGeometry · Meshes.jl',
 		href: 'https://github.com/JuliaGeometry/Meshes.jl/pulls?q=author:jitendravjh',
 		role: 'Contributor',
-		desc: 'Fixed meshing, geodesic grid and intersection bugs in the geometry library under the Julia geospatial stack.',
+		desc: 'Added polygon clipping, boolean operations and geodesics to the geometry library under the Julia geospatial stack, and fixed meshing and grid bugs.',
 	},
 	{
 		title: 'Screenpipe',
@@ -63,10 +69,22 @@ const contributions: { title: string; role: string; desc: string; href: string }
 		desc: 'Fixed audio frame loss in live meeting transcription, and cache clearing that left transcripts on disk.',
 	},
 	{
-		title: 'SciML · NeuralPDE.jl',
-		href: 'https://github.com/SciML/NeuralPDE.jl/pulls?q=author:jitendravjh',
+		title: 'Pasteur Labs · tesseract-core',
+		href: 'https://github.com/pasteurlabs/tesseract-core/pulls?q=is:pr+author:jitendravjh',
 		role: 'Contributor',
-		desc: 'Contributed adaptive loss functions for physics-informed neural networks.',
+		desc: 'Fixed gradient path, array encoding and schema bugs in the Python runtime of a toolkit for differentiable scientific computing.',
+	},
+	{
+		title: 'SciML',
+		href: 'https://github.com/search?q=org%3ASciML+author%3Ajitendravjh+is%3Amerged&type=pullrequests',
+		role: 'Contributor',
+		desc: 'Added adaptive loss functions to NeuralPDE.jl and exponential Runge-Kutta pairs to OrdinaryDiffEq.jl, fixed solver bugs, and completed a SciML grant.',
+	},
+	{
+		title: 'Mozilla · Firefox for iOS',
+		href: 'https://github.com/mozilla-mobile/firefox-ios/pulls?q=is:pr+author:jitendravjh+is:merged',
+		role: 'Contributor',
+		desc: 'Fixed where moved bookmarks land in a folder, and added a debug option for mock breach alerts.',
 	},
 	{
 		title: 'TuringLang',
@@ -113,9 +131,8 @@ const contributions: { title: string; role: string; desc: string; href: string }
 			<h2 class="h2">What I do</h2>
 			<div class="split-body">
 				<p>
-					I'm a 2026 Computer Science &amp; Engineering Graduate and a developer who likes turning ideas
-					into shipped apps. I build them end to end, from the first sketch to the store listing, across
-					Flutter &amp; Dart, Swift &amp; SwiftUI, and React, Next.js &amp; ASP.NET Core.
+					I'm a 2026 Computer Science &amp; Engineering graduate who builds mobile and web apps, and
+					contributes to open-source Julia, Python and Rust projects.
 				</p>
 			</div>
 		</section>

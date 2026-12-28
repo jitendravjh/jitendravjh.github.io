@@ -65,6 +65,21 @@
     ]
   },
   {
+    "id": "omi-contrib",
+    "title": "Backend, Web & App Fixes - Omi",
+    "description": "Open-source contributions to BasedHardware / Omi, an AI wearable, in 41 merged pull requests: 12 fixes in the Python (FastAPI) backend, like chat seeing only 3 of a user's goals, 15 in the React and TypeScript web app, like chat replies arriving in one block instead of streaming, and 12 in the Flutter app. Also added omi app, a local test harness for app webhooks in the Python CLI.",
+    "year": 2026,
+    "status": "Open Source",
+    "authors": ["jitendra-verma"],
+    "tech": "Python, FastAPI, React, TypeScript, Flutter, Dart",
+    "links": [
+      {
+        "label": "Pull requests",
+        "href": "https://github.com/BasedHardware/omi/pulls?q=is:pr+author:jitendravjh+is:merged"
+      }
+    ]
+  },
+  {
     "id": "coordrefsystems-contrib",
     "title": "Map Projections - CoordRefSystems.jl",
     "description": "Open-source contributions to JuliaEarth / CoordRefSystems.jl: added the Stereographic projection covering the polar, equatorial and oblique aspects, verified against PROJ to 4e-16 and against Snyder's worked examples, registered the polar EPSG codes behind a stereo helper that derives the scale factor from a latitude of true scale, and fixed round-trip accuracy across four projections, including a DomainError that crashed 28 of the library's 46 datums and a cancellation near the antipode that cut the Float32 error from 1.0° to 0.02°.",
@@ -82,7 +97,7 @@
   {
     "id": "meshes-contrib",
     "title": "Computational Geometry - Meshes.jl",
-    "description": "Open-source contributions to JuliaGeometry / Meshes.jl, the geometry library under the Julia geospatial stack: fixed NaN vertices when bridging a polygon whose hole shares a vertex with the outer ring, and a geodesic grid query that returned an empty range for every box. Earlier work added discretization for balls, cones and frusta, and centroid definitions for unbounded geometries.",
+    "description": "Open-source contributions to JuliaGeometry / Meshes.jl, the geometry library under the Julia geospatial stack, in 32 merged pull requests: Greiner-Hormann clipping that handles degenerate intersections, with polygon union, difference and intersection built on it and checked against GeometryOps.jl, the direct and inverse geodesic problems on the ellipsoid, and the EdgeRefinement method. Also added discretization for balls, cones and frusta, and fixed NaN vertices when a hole shares a vertex with the outer ring and a geodesic grid query that returned an empty range for every box.",
     "year": 2026,
     "status": "Open Source",
     "authors": ["jitendra-verma"],
@@ -110,6 +125,51 @@
     ]
   },
   {
+    "id": "tesseract-contrib",
+    "title": "Differentiable Runtime Fixes - tesseract-core",
+    "description": "Open-source contributions to Pasteur Labs / tesseract-core, a toolkit for differentiable scientific computing: fixed six bugs in the Python runtime, including gradient paths that matched the wrong field or failed on dict keys and absent optional leaves, big-endian arrays corrupted in base64 and binref encoding, and array defaults in the abstract_eval schema.",
+    "year": 2026,
+    "status": "Open Source",
+    "authors": ["jitendra-verma"],
+    "tech": "Python, NumPy, Pydantic",
+    "links": [
+      {
+        "label": "Pull requests",
+        "href": "https://github.com/pasteurlabs/tesseract-core/pulls?q=is:pr+author:jitendravjh"
+      }
+    ]
+  },
+  {
+    "id": "sciml-contrib",
+    "title": "Differential Equation & Solver Work - SciML",
+    "description": "Open-source contributions across the SciML packages: added the ERK32ZB and ERK43ZB embedded exponential Runge-Kutta pairs to OrdinaryDiffEq.jl, fixed sparse solves in LinearSolve.jl that reused a stale factorization when the sparsity pattern changed, and fixed checkpointed adjoints with a Dual time argument in SciMLSensitivity.jl. Completed a SciML grant to fix and update the AdaptiveSDE benchmarks.",
+    "year": 2026,
+    "status": "Open Source",
+    "authors": ["jitendra-verma"],
+    "tech": "Julia, Differential Equations, Sparse Linear Algebra, Automatic Differentiation",
+    "links": [
+      {
+        "label": "Pull requests",
+        "href": "https://github.com/search?q=org%3ASciML+author%3Ajitendravjh+is%3Amerged&type=pullrequests"
+      }
+    ]
+  },
+  {
+    "id": "firefox-ios-contrib",
+    "title": "Bookmarks & Breach Alerts - Firefox for iOS",
+    "description": "Open-source contributions to Mozilla's Firefox for iOS: bookmarks and folders moved to another folder now land at the end instead of the top, and a debug option shows mock breach alerts so they can be tested without real breach data.",
+    "year": 2026,
+    "status": "Open Source",
+    "authors": ["jitendra-verma"],
+    "tech": "Swift, iOS, XCTest",
+    "links": [
+      {
+        "label": "Pull requests",
+        "href": "https://github.com/mozilla-mobile/firefox-ios/pulls?q=is:pr+author:jitendravjh+is:merged"
+      }
+    ]
+  },
+  {
     "id": "securevault",
     "title": "SecureVault - Privacy Vault App",
     "description": "A privacy vault disguised as four utility apps, with AES-256 encryption, a multi-vault system, panic password, auto-lock, and screenshot prevention. Uses native Platform Channels for dynamic app-icon switching and the iOS Screen Time API.",
@@ -128,8 +188,8 @@
   {
     "id": "neuralpde-contrib",
     "title": "Adaptive Loss Functions - NeuralPDE.jl",
-    "description": "Open-source contributions to SciML / NeuralPDE.jl: implemented new adaptive loss functions (SoftAdaptAdaptiveLoss and ReLOBRaLoAdaptiveLoss) and improved documentation for PINNRepresentation and PhysicsInformedNN.",
-    "year": 2024,
+    "description": "Open-source contributions to SciML / NeuralPDE.jl: implemented new adaptive loss functions (SoftAdaptAdaptiveLoss and ReLoBRaLoAdaptiveLoss) and improved documentation for PINNRepresentation and PhysicsInformedNN.",
+    "year": 2026,
     "status": "Open Source",
     "authors": ["jitendra-verma"],
     "tech": "Julia, SciML, Physics-Informed Neural Networks",
