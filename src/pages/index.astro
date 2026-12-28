@@ -26,14 +26,14 @@ const selectedWork: { title: string; tag: string; desc: string; id: string }[] =
 	{
 		title: 'SecureVault',
 		id: 'securevault',
-		tag: 'Flutter · iOS / Android',
-		desc: 'A privacy vault disguised as everyday utility apps - AES-256 encryption plus native platform-channel tricks like dynamic app-icon switching.',
+		tag: 'Flutter · Android',
+		desc: 'A privacy vault disguised as everyday utility apps, with AES-256 encryption and a launcher icon that changes to match the disguise.',
 	},
 	{
 		title: 'Reaktor',
 		id: 'reaktor',
 		tag: 'Flutter · Riverpod',
-		desc: 'A multiplayer strategy game with real-time game state managed end to end on Riverpod.',
+		desc: 'A 2-6 player strategy game for one shared device, with custom-painted chain-reaction animations.',
 	},
 	{
 		title: 'Callback',
@@ -54,7 +54,7 @@ const contributions: { title: string; role: string; desc: string; href: string }
 		title: 'JuliaEarth · CoordRefSystems.jl',
 		href: 'https://github.com/JuliaEarth/CoordRefSystems.jl/pulls?q=author:jitendravjh',
 		role: 'Contributor',
-		desc: 'Added the Stereographic projection, verified against PROJ, and fixed round-trip accuracy across five others.',
+		desc: 'Added the Stereographic projection, verified against PROJ, and fixed round-trip accuracy across four others.',
 	},
 	{
 		title: 'JuliaGeometry · Meshes.jl',
@@ -86,12 +86,6 @@ const contributions: { title: string; role: string; desc: string; href: string }
 		role: 'Contributor',
 		desc: 'Fixed where moved bookmarks land in a folder, and added a debug option for mock breach alerts.',
 	},
-	{
-		title: 'TuringLang',
-		href: 'https://github.com/TuringLang/docs/pulls?q=author:jitendravjh',
-		role: 'Contributor',
-		desc: 'Built a theme system with dark mode for the documentation sites.',
-	},
 ];
 ---
 
@@ -104,7 +98,7 @@ const contributions: { title: string; role: string; desc: string; href: string }
 				<Image class="hero-avatar" src={profileImg} alt={INTRO.name} width={224} height={224} loading="eager" />
 				<h1 class="h0">{INTRO.name}</h1>
 				<p class="lead">
-					A software developer building mobile and web apps with Flutter, Swift, and modern web tech.
+					A software developer working with Flutter, Swift, Rust, Julia, Python, and modern web tech.
 				</p>
 			</div>
 			<div class="hero-actions">
@@ -142,7 +136,7 @@ const contributions: { title: string; role: string; desc: string; href: string }
 		<div class="sec-head">
 			<hgroup>
 				<h2 class="h2">Things I've built</h2>
-				<p>Apps, games, and open-source work I've built - across Flutter, Swift, and the web.</p>
+				<p>Apps, games, and open-source work I've built - in Flutter, Swift, Rust, Julia, Python, and on the web.</p>
 			</hgroup>
 			<div class="sec-actions">
 				<a class="button secondary" href={url('/projects')}>All projects</a>
@@ -190,7 +184,7 @@ const contributions: { title: string; role: string; desc: string; href: string }
 			<h2 class="h2">Beyond the code</h2>
 			<div class="split-body">
 				<p>
-					Outside of code I'm into design and creative tools - Figma, Canva, Lightroom, and
+					Outside of code I'm into design and creative tools - Figma, Lightroom, and
 					DaVinci Resolve. I wrote some technical guides for GeeksforGeeks. In 2024, my team was
 					a finalist at the Smart India Hackathon.
 				</p>

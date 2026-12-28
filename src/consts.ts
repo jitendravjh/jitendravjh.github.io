@@ -5,7 +5,7 @@ export const SITE_TITLE = 'Jitendra Verma';
 // the handle is the brand in the menu bar, the name is what tabs and shared links show
 export const SITE_HANDLE = '@jitendravjh';
 export const SITE_DESCRIPTION =
-  'Jitendra Verma - a software developer building mobile and web apps with Flutter, Swift, and modern web tech.';
+  'Jitendra Verma - a software developer working with Flutter, Swift, Rust, Julia, Python, and modern web tech.';
 
 // Resume / CV - points to the in-site resume viewer page.
 export const CV_URL = '/resume';

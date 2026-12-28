@@ -51,7 +51,7 @@
   {
     "id": "reaktor",
     "title": "Reaktor - Chain Reaction Strategy Game",
-    "description": "A multiplayer strategy game supporting 2-6 players across multiple board sizes, with dramatic chain-burst animations and real-time game-state management built on Riverpod.",
+    "description": "A 2-6 player strategy game for one shared device, with multiple board sizes and custom-painted chain-reaction animations. Game state is managed with Riverpod.",
     "year": 2025,
     "status": "Released",
     "authors": ["jitendra-verma"],
@@ -172,11 +172,11 @@
   {
     "id": "securevault",
     "title": "SecureVault - Privacy Vault App",
-    "description": "A privacy vault disguised as four utility apps, with AES-256 encryption, a multi-vault system, panic password, auto-lock, and screenshot prevention. Uses native Platform Channels for dynamic app-icon switching and the iOS Screen Time API.",
+    "description": "A privacy vault disguised as four utility apps, with AES-256 encryption, separate vaults that each have their own PIN, auto-lock, and screenshot blocking. A native platform channel changes the launcher icon to match the disguise on Android.",
     "year": 2025,
     "status": "Maintained",
     "authors": ["jitendra-verma"],
-    "tech": "Flutter, Dart, AES-256, Kotlin, Swift, Platform Channels",
+    "tech": "Flutter, Dart, AES-256, Kotlin, Platform Channels",
     "links": [
       {
         "label": "Play Store",
@@ -197,25 +197,6 @@
       {
         "label": "Pull requests",
         "href": "https://github.com/SciML/NeuralPDE.jl/pulls?q=author:jitendravjh"
-      }
-    ]
-  },
-  {
-    "id": "turinglang-theme",
-    "title": "Theme System & Dark Mode - TuringLang",
-    "description": "Open-source contributions to TuringLang's documentation sites: implemented theme switching with customizable options and a dark theme with auto-detection, improving readability and performance.",
-    "year": 2024,
-    "status": "Open Source",
-    "authors": ["jitendra-verma"],
-    "tech": "JavaScript, CSS, Quarto",
-    "links": [
-      {
-        "label": "Docs PRs",
-        "href": "https://github.com/TuringLang/docs/pulls?q=author:jitendravjh"
-      },
-      {
-        "label": "Website PRs",
-        "href": "https://github.com/TuringLang/turinglang.github.io/pulls?q=author:jitendravjh"
       }
     ]
   },
