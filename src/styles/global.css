@@ -588,7 +588,7 @@ pre.block, .prose pre {
 .author-link { color: var(--link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .author-modal {
   margin: auto; width: min(460px, calc(100% - 32px)); padding: 22px;
-  color: var(--text); background: var(--nav-bg);
+  color: var(--text); background: var(--bg);
   border: 1px solid var(--border); border-radius: 3px;
   box-shadow: 6px 6px 0 var(--card-hover-glow), -6px -6px 0 var(--card-hover-glow), 0 24px 60px rgba(0, 0, 0, 0.25);
 }
