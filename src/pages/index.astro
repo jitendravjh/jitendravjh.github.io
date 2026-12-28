@@ -128,7 +128,7 @@ const jsonLd = {
 					{SOCIAL_LINKS.map((link) => {
 						const mail = link.href.startsWith('mailto:');
 						return (
-							<a class="icon-btn" href={link.href} target={mail ? undefined : '_blank'} rel={mail ? undefined : 'noopener noreferrer'} aria-label={link.label}>
+							<a class="icon-btn" data-icon={link.icon} href={link.href} target={mail ? undefined : '_blank'} rel={mail ? undefined : 'noopener noreferrer'} aria-label={link.label}>
 								<Icon name={iconFor[link.icon] ?? link.icon} />
 							</a>
 						);

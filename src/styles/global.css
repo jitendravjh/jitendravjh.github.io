@@ -284,6 +284,10 @@ a.more { text-decoration: underline; text-underline-offset: 2px; }
 .socials { display: flex; align-items: center; justify-content: center; gap: 4px; }
 .socials a { color: var(--text-strong); border: 1px solid var(--border); }
 .socials a:hover { background: var(--hover); border-color: var(--accent); }
+/* only the brands that have a colour */
+.socials a:is([data-icon="linkedin"], [data-kind="linkedin"]):hover { color: #0a66c2; }
+.socials a:is([data-icon="instagram"], [data-kind="instagram"]):hover { color: #e1306c; }
+:root[data-theme="dark"] .socials a:is([data-icon="linkedin"], [data-kind="linkedin"]):hover { color: #4c9be8; }
 /* a size up in the hero, the modal keeps the small ones */
 .hero .socials { gap: 6px; }
 .hero .socials .icon-btn { width: 36px; height: 36px; }
