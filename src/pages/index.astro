@@ -49,47 +49,47 @@ const selectedWork: { title: string; tag: string; desc: string; id: string }[] =
 	},
 ];
 
-const contributions: { title: string; role: string; desc: string; href: string }[] = [
+const contributions: { title: string; tech: string; desc: string; href: string }[] = [
 	{
 		title: 'JuliaGeometry · Meshes.jl',
 		href: 'https://github.com/JuliaGeometry/Meshes.jl/pulls?q=author:jitendravjh',
-		role: 'Contributor',
+		tech: 'Julia',
 		desc: 'Added polygon clipping, boolean operations and geodesics to the geometry library under the Julia geospatial stack, and fixed meshing and grid bugs.',
 	},
 	{
 		title: 'JuliaEarth · CoordRefSystems.jl',
 		href: 'https://github.com/JuliaEarth/CoordRefSystems.jl/pulls?q=author:jitendravjh',
-		role: 'Contributor',
+		tech: 'Julia',
 		desc: 'Added the Stereographic projection, verified against PROJ, and fixed round-trip accuracy across four others.',
 	},
 	{
 		title: 'Omi',
 		href: 'https://github.com/BasedHardware/omi/pulls?q=is:pr+author:jitendravjh+is:merged',
-		role: 'Contributor',
+		tech: 'Python · React · Flutter',
 		desc: 'Fixed bugs across the Python backend, the React web app and the Flutter app of an AI wearable, in 41 merged pull requests.',
 	},
 	{
 		title: 'Screenpipe',
 		href: 'https://github.com/screenpipe/screenpipe/pulls?q=author:jitendravjh',
-		role: 'Contributor',
+		tech: 'Rust · TypeScript',
 		desc: 'Fixed audio frame loss in live meeting transcription, and cache clearing that left transcripts on disk.',
 	},
 	{
 		title: 'Pasteur Labs · tesseract-core',
 		href: 'https://github.com/pasteurlabs/tesseract-core/pulls?q=is:pr+author:jitendravjh',
-		role: 'Contributor',
+		tech: 'Python',
 		desc: 'Fixed gradient path, array encoding and schema bugs in the Python runtime of a toolkit for differentiable scientific computing.',
 	},
 	{
 		title: 'SciML',
 		href: 'https://github.com/search?q=org%3ASciML+author%3Ajitendravjh+is%3Amerged&type=pullrequests',
-		role: 'Contributor',
+		tech: 'Julia',
 		desc: 'Added adaptive loss functions to NeuralPDE.jl and exponential Runge-Kutta pairs to OrdinaryDiffEq.jl, fixed solver bugs, and completed a SciML grant.',
 	},
 	{
 		title: 'Mozilla · Firefox for iOS',
 		href: 'https://github.com/mozilla-mobile/firefox-ios/pulls?q=is:pr+author:jitendravjh+is:merged',
-		role: 'Contributor',
+		tech: 'Swift',
 		desc: 'Fixed where moved bookmarks land in a folder, and added a debug option for mock breach alerts.',
 	},
 ];
@@ -189,7 +189,7 @@ const jsonLd = {
 				<a class="row" href={item.href} target="_blank" rel="noopener noreferrer">
 					<div class="row-head">
 						<span class="row-title">{item.title}<span class="ext">&#8599;</span></span>
-						<span class="label">{item.role}</span>
+						<span class="label">{item.tech}</span>
 					</div>
 					<p>{item.desc}</p>
 				</a>
