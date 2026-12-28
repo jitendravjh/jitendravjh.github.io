@@ -1,7 +1,7 @@
 ---
 title: 'Adaptive Loss Functions for PINNs: My NeuralPDE.jl Contribution'
 description: 'Contributing SoftAdapt and ReLoBRaLo adaptive loss weighting to SciML/NeuralPDE.jl - and what adaptive weighting actually does for physics-informed neural networks.'
-pubDate: '2024-11-18'
+pubDate: '2026-05-05'
 authors:
   - jitendra-verma
 toc: true
@@ -11,7 +11,7 @@ tags:
   - machine-learning
 ---
 
-One of my favourite open-source contributions was adding two **adaptive loss functions** to [SciML/NeuralPDE.jl](https://github.com/SciML/NeuralPDE.jl): `SoftAdaptAdaptiveLoss` and `ReLOBRaLoAdaptiveLoss`. This post explains the problem they solve and the math behind them.
+One of my favourite open-source contributions was adding two **adaptive loss functions** to [SciML/NeuralPDE.jl](https://github.com/SciML/NeuralPDE.jl): `SoftAdaptAdaptiveLoss` and `ReLoBRaLoAdaptiveLoss`. This post explains the problem they solve and the math behind them.
 
 ## The multi-objective problem in PINNs
 
@@ -32,23 +32,23 @@ The trouble is that these terms can differ in scale by orders of magnitude. If $
 SoftAdapt sets each weight from the recent *rate of change* of its loss term, using a softmax over those rates:
 
 $$
-\lambda_k = \frac{\exp\!\left(\beta\, s_k\right)}{\sum_j \exp\!\left(\beta\, s_j\right)}, \qquad s_k = \frac{\mathcal{L}_k^{(n)} - \mathcal{L}_k^{(n-1)}}{\mathcal{L}_k^{(n-1)} + \epsilon}
+\lambda_k = N \, \frac{\exp\!\left(\alpha\, s_k\right)}{\sum_j \exp\!\left(\alpha\, s_j\right)}, \qquad s_k = \frac{\mathcal{L}_k^{(n)} - \mathcal{L}_k^{(n-1)}}{\mathcal{L}_k^{(n-1)} + \epsilon}
 $$
 
-Terms that are improving slowly get more weight, so the optimiser is nudged toward the components that are lagging.
+Here $N$ is the number of loss terms and $\alpha$ sets how sharp the weighting is. Terms that are improving slowly get more weight, so the optimiser is nudged toward the components that are lagging.
 
 ## ReLoBRaLo
 
-ReLoBRaLo (Relative Loss Balancing with Random Lookback) compares each term to its value at a reference step and mixes in a random lookback to its initial value, which stabilises the balancing:
+ReLoBRaLo (Relative Loss Balancing with Random Lookback) compares each term to its value at a reference step $r$, using the same softmax over the ratios:
 
 $$
-\hat{\lambda}_k^{(n)} = m\,\hat{\lambda}_k^{(n-1)} + (1 - m)\,\lambda_k^{(n)}
+\lambda_k = N \, \frac{\exp\!\left(\alpha\, q_k\right)}{\sum_j \exp\!\left(\alpha\, q_j\right)}, \qquad q_k = \frac{\mathcal{L}_k^{(n)}}{\mathcal{L}_k^{(r)} + \epsilon}
 $$
 
-where $m$ is an exponential-moving-average momentum. In NeuralPDE the call site stays clean - you just pass the adaptive loss into the discretization:
+The reference is chosen at random on each update. With probability $\beta$ it is the previous checkpoint, otherwise it is the initial loss. Looking back to the start now and then makes the balancing less sensitive to short-term swings in the loss. In NeuralPDE the call site stays clean - you just pass the adaptive loss into the discretization:
 
 ```julia
-adaptive_loss = ReLOBRaLoAdaptiveLoss(100; α = 0.999, ρ = 0.999)
+adaptive_loss = ReLoBRaLoAdaptiveLoss(100; α = 1.0, β = 0.9)
 
 discretization = PhysicsInformedNN(
     chain, strategy;
@@ -58,7 +58,7 @@ discretization = PhysicsInformedNN(
 
 ## What changed in the PR
 
-- Implemented `SoftAdaptAdaptiveLoss` and `ReLOBRaLoAdaptiveLoss` against the existing adaptive-loss interface.
+- Implemented `SoftAdaptAdaptiveLoss` and `ReLoBRaLoAdaptiveLoss` against the existing adaptive-loss interface.
 - Filled in placeholder docstrings for `PINNRepresentation` and `PhysicsInformedNN` so the API is actually documented.
 - Refreshed CI badges in the README.
 

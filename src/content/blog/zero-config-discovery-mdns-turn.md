@@ -138,11 +138,10 @@ Usually. **Symmetric NAT**, common on mobile carriers and corporate networks, al
 
 TURN is a relay: both peers connect *out* to a server that forwards packets between them. It always works, because it only needs outbound connections. The cost is real bandwidth on someone's server, so it should be the last resort, never the default.
 
-WebRTC handles the preference for you - ICE gathers every candidate it can and picks the best working pair, direct beating relayed. You just have to supply both, in the right order:
+WebRTC handles the preference for you - ICE gathers every candidate it can and picks the best working pair, direct beating relayed. That preference comes from the type of each candidate, not from the order of the server list. You just have to supply both:
 
 ```js
-// Drop the :53 URLs (blocked/timeout-prone on many ISPs) and keep the
-// Google STUN first so direct P2P is still preferred over the relay.
+// cleaned has the :53 URLs dropped (blocked/timeout-prone on many ISPs).
 return [STUN_SERVER, ...cleaned];
 ```
 
@@ -189,7 +188,7 @@ That `if (servers.isEmpty) return;` matters more than it looks. If the TURN requ
 
 - mDNS removes the IP address from setup, but it only ever answers on the local network. Pair it with a timer and a public fallback, and try mDNS first so LAN calls stay local.
 - Advertise an IP in the TXT record, and publish under your own host name unless you enjoy renaming your laptop.
-- STUN first, TURN as fallback, in that candidate order. Direct is free; relayed is not.
+- Supply both STUN and TURN, and let ICE prefer the direct path. Direct is free; relayed is not.
 - Mint TURN credentials server-side, keep them short-lived, refresh at half their lifetime, and always have a degraded path when the relay is unavailable.
 
 The whole thing is in [the Synq repo](https://github.com/jitendravjh/Synq) - `ServerDiscovery` on the client, and the `mintIceServers` block in `server/index.js`.

@@ -69,4 +69,4 @@ None of these is an exotic input. A polygon whose hole touches its boundary, a g
   <p><strong>Lesson learned:</strong> when a function assumes an ordering, detecting it costs one comparison and removes a whole class of bug. Assumptions that are cheap to verify should be verified, not documented.</p>
 </div>
 
-The [bridge fix](https://github.com/JuliaGeometry/Meshes.jl/pull/1419) and the [geodesic range fix](https://github.com/JuliaGeometry/Meshes.jl/pull/1421) are merged; the [line and box intersection](https://github.com/JuliaGeometry/Meshes.jl/pull/1423) is open.
+All three are merged: the [bridge fix](https://github.com/JuliaGeometry/Meshes.jl/pull/1419), the [geodesic range fix](https://github.com/JuliaGeometry/Meshes.jl/pull/1421) and the [line and box intersection](https://github.com/JuliaGeometry/Meshes.jl/pull/1423).
