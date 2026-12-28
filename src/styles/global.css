@@ -454,7 +454,7 @@ pre.block, .prose pre {
 .post-title .desc { font-size: 1.02rem; max-width: 40rem; text-wrap: pretty; }
 .post-title .by { margin-top: 14px; font-size: 0.9rem; }
 .post-title .chips { margin-top: 14px; }
-.post-hero { margin: 0 6px 34px; max-width: 690px; }
+.post-hero { margin: 0 6px 34px; max-width: 26rem; }
 .post-hero img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
 .post-toc { display: none; }
 
