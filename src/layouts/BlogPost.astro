@@ -6,18 +6,34 @@ import Band from '../components/Band.astro';
 import AuthorLink from '../components/AuthorLink.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import TableOfContents from '../components/TableOfContents.astro';
+import { INTRO } from '../consts';
 import { url } from '../utils/paths';
+import katexCss from 'katex/dist/katex.min.css?url';
 
 type Props = CollectionEntry<'blog'>['data'] & {
 	id?: string;
 	headings?: { depth: number; slug: string; text: string }[];
+	hasMath?: boolean;
 };
 
-const { title, description, pubDate, updatedDate, heroImage, authors, tags, id, headings = [], toc } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, authors, tags, id, headings = [], toc, hasMath } = Astro.props;
 const showToc = toc !== false && headings.some((h) => h.depth > 1 && h.depth < 4);
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	headline: title,
+	description,
+	datePublished: pubDate.toISOString(),
+	dateModified: (updatedDate ?? pubDate).toISOString(),
+	url: new URL(Astro.url.pathname, Astro.site).href,
+	image: new URL(id ? url(`/blog/${id}-light.png`) : url('/og-light.png'), Astro.site).href,
+	author: { '@type': 'Person', name: INTRO.name, url: new URL('/', Astro.site).href },
+};
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} jsonLd={jsonLd}>
+	{hasMath && <link slot="head" rel="stylesheet" href={katexCss} />}
 	<Band nodes="b" seed={5}>
 		<div class="post">
 			<article class="post-main">

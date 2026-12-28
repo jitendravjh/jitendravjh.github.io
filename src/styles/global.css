@@ -9,7 +9,7 @@
   --panel-soft: #ffffff;
   --text: #1f1f1f;
   --text-strong: #000000;
-  --text-faint: #747474;
+  --text-faint: #696969;
   --prose: #1f1f1f;
   --border: #e5e5e5;
   --border-dashed: #e5e5e5;
@@ -442,8 +442,6 @@ pre.block, .prose pre {
 
 /* shiki inlines the light colours, dark mode swaps in the ones it keeps in --shiki-dark */
 :root[data-theme="dark"] .prose pre, :root[data-theme="dark"] .prose pre span { color: var(--shiki-dark) !important; }
-/* #6A737D is the comment colour in both github shiki themes */
-.prose pre span[style*="#6A737D"] { color: var(--text) !important; }
 
 /* ── article ──────────────────────────────────────────────────── */
 .post { display: block; }

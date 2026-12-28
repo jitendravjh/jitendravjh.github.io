@@ -11,7 +11,7 @@ for (const tag of posts.flatMap((post) => post.data.tags || [])) counts.set(tag,
 const tags = [...counts.keys()].sort();
 ---
 
-<Base title={`Tags | ${SITE_TITLE}`} description="Browse articles by topic.">
+<Base title={`Tags | ${SITE_TITLE}`} description="Browse articles by topic." search={false}>
 	<Band nodes="b" seed={5}>
 		<div class="pat grid"></div>
 		<div class="pat glow"></div>

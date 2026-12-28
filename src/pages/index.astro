@@ -87,9 +87,21 @@ const contributions: { title: string; role: string; desc: string; href: string }
 		desc: 'Fixed where moved bookmarks land in a folder, and added a debug option for mock breach alerts.',
 	},
 ];
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: INTRO.name,
+	alternateName: 'jitendravjh',
+	url: new URL('/', Astro.site).href,
+	image: new URL(profileImg.src, Astro.site).href,
+	jobTitle: 'Software Developer',
+	email: `mailto:${email}`,
+	sameAs: SOCIAL_LINKS.map((link) => link.href).filter((href) => href.startsWith('http')),
+};
 ---
 
-<Base>
+<Base jsonLd={jsonLd}>
 	<Band nodes="b" seed={5}>
 		<div class="pat grid"></div>
 		<div class="pat glow"></div>

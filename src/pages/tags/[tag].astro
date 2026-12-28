@@ -24,7 +24,7 @@ const { tag } = Astro.params;
 const { posts } = Astro.props;
 ---
 
-<Base title={`Posts tagged "${tag}" | ${SITE_TITLE}`} description={`Articles tagged ${tag}.`}>
+<Base title={`Posts tagged "${tag}" | ${SITE_TITLE}`} description={`Articles tagged ${tag}.`} search={false}>
 	<Band nodes="b" seed={5}>
 		<div class="pat grid"></div>
 		<div class="pat glow"></div>

@@ -9,7 +9,7 @@ import { url } from '../../utils/paths';
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<Base title={`Blog | ${SITE_TITLE}`} description="Notes, tutorials, and articles on what I'm building.">
+<Base title={`Blog | ${SITE_TITLE}`} description="Notes, tutorials, and articles on what I'm building." search={false}>
 	<Band nodes="b" seed={5}>
 		<div class="pat grid"></div>
 		<div class="pat glow"></div>

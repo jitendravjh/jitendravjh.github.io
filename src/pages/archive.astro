@@ -22,7 +22,7 @@ const grouped = posts.reduce(
 const years = Object.keys(grouped).map(Number).sort((a, b) => b - a);
 ---
 
-<Base title={`Archive | ${SITE_TITLE}`} description="Every post, in the order it was written.">
+<Base title={`Archive | ${SITE_TITLE}`} description="Every post, in the order it was written." search={false}>
 	<Band nodes="b" seed={5}>
 		<div class="pat grid"></div>
 		<div class="pat glow"></div>

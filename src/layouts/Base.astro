@@ -7,20 +7,25 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 interface Props {
 	title?: string;
 	description?: string;
+	/** Listing pages stay out of search, their posts are indexed on their own. */
+	search?: boolean;
+	jsonLd?: Record<string, unknown>;
 }
 
-const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props;
+const { title = SITE_TITLE, description = SITE_DESCRIPTION, search = true, jsonLd } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead title={title} description={description} />
+		<slot name="head" />
+		{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
 	</head>
 	<body>
 		<div class="noise"></div>
 		<Header />
-		<main data-pagefind-body>
+		<main data-pagefind-body={search ? '' : undefined}>
 			<slot />
 		</main>
 		<Footer />
