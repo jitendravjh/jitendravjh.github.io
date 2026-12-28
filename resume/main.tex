@@ -167,6 +167,15 @@
 \newcolumntype{C}{>{\centering\arraybackslash}X}%
 
 % Commands for icon sizing and positioning
+% fontawesome5 has no Letterboxd icon
+\newsavebox{\letterboxdbox}
+\sbox{\letterboxdbox}{\begin{tikzpicture}[x=1em,y=1em]
+  \fill[darkblue] (0,0) circle (0.3) (0.92,0) circle (0.3);
+  \fill[darkblue] (0.46,0) circle (0.3);
+  \begin{scope}\clip (0,0) circle (0.3); \fill[white] (0.46,0) circle (0.3);\end{scope}
+  \begin{scope}\clip (0.92,0) circle (0.3); \fill[white] (0.46,0) circle (0.3);\end{scope}
+\end{tikzpicture}}
+\newcommand{\letterboxdicon}{\raisebox{-0.02em}{\resizebox{!}{0.75em}{\usebox{\letterboxdbox}}}}
 \newcommand{\socialicon}[1]{\raisebox{-0.05em}{\resizebox{!}{1em}{#1}}}
 \newcommand{\ieeeicon}[1]{\raisebox{-0.3em}{\resizebox{!}{1.3em}{#1}}}
 
@@ -207,7 +216,7 @@
 {Uka Tarsadia University}{Surat, India}
 {Bachelor of Technology in Computer Science and Engineering}{2022 - 2026}
 \resumeItemListStart
-  \item Cumulative GPA: 7.55
+  \item Cumulative GPA: 7.55/10
 \resumeItemListEnd
 \resumeSubHeadingListEnd
 
@@ -219,12 +228,12 @@
 
 \resumeProject
   {Just a Thanks}
-  {Tech Stack: React, TypeScript, TanStack Start}
+  {Tech Stack: React, TypeScript, TanStack Start, Hono, PostgreSQL}
   {[\href{https://justathanks.com/}{\textcolor{darkblue}{Website }{\faGlobe}}]}
   {}
 \resumeItemListStart
-  \item Built a page where creators can receive thank-you notes and one-time tips through one link.
-  \item Creators can sell downloads, offer memberships, set goals, and show thank-you alerts on live streams.
+  \item Co-founded a page where people thank creators with a note and a payment, by UPI or card, from India or abroad in 120+ countries.
+  \item Creators can also offer memberships on UPI AutoPay, open a shop, set goals, and show alerts on live streams.
 \resumeItemListEnd
 
 \resumeProject
@@ -263,8 +272,7 @@
   {{}[\href{https://play.google.com/store/apps/details?id=com.shravangoswami.reaktor}{\textcolor{darkblue}{Play Store }{\faGooglePlay}} $|$ \href{https://thecodechaos.github.io/reaktor/}{\textcolor{darkblue}{Website }{\faGlobe}}]}
   {}
 \resumeItemListStart
-  \item Developed a multiplayer strategy game supporting 2--6 players with multiple board sizes and real-time game state management using Riverpod.
-  \item Implemented dramatic chain burst animations with custom paint rendering and smooth particle effects for an engaging gameplay experience.
+  \item Co-built a 2--6 player strategy game for one shared device, with custom-painted chain-reaction animations.
 \resumeItemListEnd
 
 \resumeProject
@@ -283,8 +291,7 @@
   {{}[\href{https://shivshaktitextile-online.vercel.app/}{\textcolor{darkblue}{Live }{\faGlobe}}]}
   {}
 \resumeItemListStart
-  \item Developing a modern textile e-commerce platform using Next.js and TypeScript, featuring a responsive UI built with Tailwind CSS.
-  \item Integrated EmailJS to automate order placement notifications and streamline direct customer communication.
+  \item Built a textile store with Next.js and TypeScript, with order emails through EmailJS.
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -302,7 +309,7 @@
   {}
 \resumeItemListStart
   \item Fixed 12 bugs in the Python (FastAPI) backend, like chat seeing only 3 of a user's goals, and 15 in the React and TypeScript web app, like chat replies arriving in one block instead of streaming.
-  \item Shipped each fix with a regression test that fails on main, plus 12 Flutter app fixes and \texttt{omi app}, a local test harness for app webhooks in the Python CLI.
+  \item Fixed 12 bugs in the Flutter app, and added \texttt{omi app}, a local test harness for app webhooks, to the Python CLI.
 \resumeItemListEnd
 
 \resumeProject
@@ -316,15 +323,17 @@
 \resumeItemListEnd
 
 \resumeProject
-  {Meshing, Grid Query \& Discretization Fixes}
-  {JuliaGeometry / Meshes.jl - GitHub \#1409, \#1412, \#1413, \#1414, \#1416, \#1417, \#1419, \#1421}
+  {Polygon Clipping, Geodesics \& Meshing}
+  {JuliaGeometry / Meshes.jl - 32 merged PRs in the geometry library under the Julia geospatial stack}
   {{}[\href{https://github.com/JuliaGeometry/Meshes.jl/pulls?q=author:jitendravjh}{\textcolor{darkblue}{GitHub }{\faGithub}}]}
   {}
 \resumeItemListStart
-  \item Fixed NaN vertices when bridging a polygon whose hole shares a vertex with the outer ring, and a geodesic grid query that returned an empty range for every box, cross-checked over 1100 random boxes.
-  \item Implemented \texttt{discretize} for balls, cones and frusta, plus centroids for ellipsoids and unbounded geometries.
+  \item Implemented Greiner-Hormann clipping with degenerate intersections, and polygon union, difference and intersection on top of it, matching GeometryOps.jl to 4e-16 in area.
+  \item Added the direct and inverse geodesic problems on the ellipsoid, with positions and distances within 13 nm over Karney's 500,000 test cases.
+  \item Added \texttt{EdgeRefinement} and \texttt{discretize} for balls, cones and frusta, and fixed NaN vertices when a hole shares a vertex with the outer ring.
 \resumeItemListEnd
 
+\pagebreak
 \resumeProject
   {Live Transcription \& Cache Fixes}
   {Screenpipe - GitHub \#4964, \#4976, \#6157, \#6212, \#6450}
@@ -349,17 +358,27 @@
   {{}[\href{https://github.com/SciML/NeuralPDE.jl/pulls?q=author:jitendravjh}{\textcolor{darkblue}{GitHub }{\faGithub}}]}
   {}
 \resumeItemListStart
-  \item Implemented new adaptive loss functions (\texttt{SoftAdaptAdaptiveLoss} and \texttt{ReLOBRaLoAdaptiveLoss}).
+  \item Implemented new adaptive loss functions (\texttt{SoftAdaptAdaptiveLoss} and \texttt{ReLoBRaLoAdaptiveLoss}).
   \item Filled the placeholder docstrings for \texttt{PINNRepresentation} and \texttt{PhysicsInformedNN}, and updated CI badges.
 \resumeItemListEnd
 
 \resumeProject
-  {Theme System \& Dark Mode}
-  {TuringLang / docs - GitHub \#509, \#523, \#602 and turinglang.github.io - GitHub \#92, \#93, \#98}
-  {{}[\href{https://github.com/TuringLang/docs/pulls?q=author:jitendravjh}{\textcolor{darkblue}{Docs }{\faGithub}} $|$ \href{https://github.com/TuringLang/turinglang.github.io/pulls?q=author:jitendravjh}{\textcolor{darkblue}{Website }{\faGithub}}]}
+  {Differential Equation \& Linear Solver Work}
+  {SciML / OrdinaryDiffEq.jl \#4885, LinearSolve.jl \#1369, SciMLSensitivity.jl \#1702, Integrals.jl \#376}
+  {{}[\href{https://github.com/search?q=org\%3ASciML+author\%3Ajitendravjh+is\%3Amerged&type=pullrequests}{\textcolor{darkblue}{GitHub }{\faGithub}}]}
   {}
 \resumeItemListStart
-  \item Built theme switching for the documentation site and a dark theme with auto-detection for the main website.
+  \item Added the ERK32ZB and ERK43ZB embedded exponential Runge-Kutta pairs to OrdinaryDiffEq.jl.
+  \item Fixed sparse solves that reused a stale factorization when the sparsity pattern changed, checkpointed adjoints with a Dual time argument, and a default tolerance that made small integrals inaccurate.
+\resumeItemListEnd
+
+\resumeProject
+  {Bookmarks \& Breach Alerts}
+  {Mozilla / Firefox for iOS - GitHub \#35818, \#35819}
+  {{}[\href{https://github.com/mozilla-mobile/firefox-ios/pulls?q=is:pr+author:jitendravjh+is:merged}{\textcolor{darkblue}{GitHub }{\faGithub}}]}
+  {}
+\resumeItemListStart
+  \item Fixed moved bookmarks landing at the top of the new folder, and added a mock breach alerts debug option.
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -384,13 +403,13 @@
 \section{\textbf{Skills}}
 \resumeHeadingSkillStart
   \resumeSubItem{Mobile Development:}
-    {Flutter, Dart, iOS (Swift)}
+    {Flutter, Dart, Kotlin, iOS (Swift, SwiftUI)}
   \resumeSubItem{Web \& Backend:}
-    {React.js, Next.js, Node.js, FastAPI, Supabase, Postgres, MySQL, REST APIs, Tailwind CSS, Astro, Quarto, HTML, CSS}
+    {React.js, Next.js, Node.js, ASP.NET Core, FastAPI, Supabase, Postgres, MySQL, REST APIs, Tailwind CSS, Astro, HTML, CSS}
   \resumeSubItem{Programming Languages:}
-    {Python, TypeScript, JavaScript, Rust, Dart, Julia}
+    {Python, TypeScript, JavaScript, Rust, Dart, Julia, Kotlin, C\#}
   \resumeSubItem{Design \& Creative Tools:}
-    {Figma, Canva, Lightroom, DaVinci Resolve}
+    {Figma, Lightroom, DaVinci Resolve}
 \resumeHeadingSkillEnd
 
 % ------------------------------------------------------------------------------------
@@ -409,6 +428,15 @@
 \resumeItemListEnd
 
 \resumeProject
+  {SciML Grant}
+  {Fix and Update the AdaptiveSDE Benchmark Set, 2026}
+  {[\href{https://sciml.ai/small_grants/}{\textcolor{darkblue}{SciML }{\faGlobe}}]}
+  {}
+\resumeItemListStart
+  \item Repaired the AdaptiveSDE benchmarks, which no longer built, and moved them to threaded ensembles.
+\resumeItemListEnd
+
+\resumeProject
   {HDFC Bank Parivartan ECSS Scholarship}
   {Undergraduate Programme 2022--2023}
   {}
@@ -423,21 +451,16 @@
 \section{\textbf{Extra-Curricular Interests}}
 \begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
     \item \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{Cinema:} Passionate about films and visual storytelling
+      \textbf{Cinema:} Passionate about films and visual storytelling & \footnotesize{[\href{https://letterboxd.com/jitendravjh/}{\textcolor{darkblue}{Letterboxd }{\letterboxdicon}}]}
     \end{tabular*}
     \item \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{Photography:} Street and landscape photography & {[\href{https://unsplash.com/@jitendravjh}{\textcolor{darkblue}{Unsplash }{\faIcon{unsplash}}}]}
+      \textbf{Photography:} Street and landscape photography & \footnotesize{[\href{https://unsplash.com/@jitendravjh}{\textcolor{darkblue}{Unsplash }{\faIcon{unsplash}}}]}
     \end{tabular*}
     \item \textbf{UI/UX Design:} Exploring modern design systems, typography, and micro-interactions
 \end{itemize}
 
 \vfill
 \begin{center}
-    {\small\textcolor{graytext}{\rule{0.24\linewidth}{0.4pt}\hspace{0.7em}\textbf{Thank You}\hspace{0.7em}\rule{0.24\linewidth}{0.4pt}}}
-\end{center}
-
-\vfill
-\begin{center}
-    \footnotesize\textcolor{graytext}{Last Updated: December 8, 2026. The latest version can be found at \href{https://jitendravjh.in/resume/}{jitendravjh.in/resume}}
+    \footnotesize\textcolor{graytext}{Last Updated: December 26, 2026. The latest version can be found at \href{https://jitendravjh.in/resume/}{jitendravjh.in/resume}}
 \end{center}
 \end{document}
