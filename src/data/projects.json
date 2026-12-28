@@ -2,11 +2,11 @@
   {
     "id": "justathanks",
     "title": "Just a Thanks",
-    "description": "A thanks page for creators. 💛 Share one link in your bio. People can use it to send you a note and a one-time tip. You can also offer memberships, sell downloads, and show progress toward a goal.",
+    "description": "Co-founded a page where people thank creators for their work with a note and a payment of their choice. They pay by UPI or card, from India or abroad in 120+ countries. Creators can also offer memberships, open a shop, set goals, and show alerts on live streams.",
     "year": 2026,
     "status": "Live",
     "authors": ["jitendra-verma"],
-    "tech": "React, TypeScript, TanStack Start",
+    "tech": "React, TypeScript, TanStack Start, Hono, PostgreSQL",
     "links": [
       { "label": "Visit Just a Thanks", "href": "https://justathanks.com/" },
       { "label": "Read the story", "href": "/blog/justathanks/" }
