@@ -502,6 +502,11 @@ pre.block, .prose pre {
   font-style: italic;
 }
 :root[data-theme="dark"] .prose blockquote { border-left-color: var(--accent); }
+.prose .callout {
+  padding: 12px 16px; background: var(--panel); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent); border-radius: 3px; font-size: 0.95em;
+}
+.prose .callout[data-callout="warning"] { border-left-color: #d97706; }
 .prose hr { border-top: 1px dashed var(--border); margin: 36px 0; }
 .prose img, .prose video { border: 1px solid var(--border); border-radius: 2px; height: auto; }
 .prose figure figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--text-faint); text-align: center; }
