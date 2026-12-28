@@ -53,6 +53,23 @@ const current = (s: string) => (s === section || (s === 'blog' && (section === '
 		<span class="rail"></span>
 		<span class="gutter right"></span>
 	</header>
+	<svg class="glass-defs" width="0" height="0" aria-hidden="true">
+		<filter
+			id="liquid-lens"
+			x="0"
+			y="0"
+			width="1"
+			height="1"
+			filterUnits="userSpaceOnUse"
+			primitiveUnits="userSpaceOnUse"
+			color-interpolation-filters="sRGB"
+		>
+			<feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" />
+			<feGaussianBlur in="SourceGraphic" stdDeviation="2" result="soft" />
+			<feDisplacementMap in="soft" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" result="bent" />
+			<feColorMatrix in="bent" type="saturate" values="1.7" />
+		</filter>
+	</svg>
 
 	<nav class="mobile-nav" id="mobile-nav" aria-label="Menu" hidden>
 		<Search id="nav-search-mobile" />
@@ -108,3 +125,58 @@ const current = (s: string) => (s === section || (s === 'blog' && (section === '
 		}
 	})();
 </script>
+
+<script>
+	import { startLiquidGlass } from '../utils/liquidGlass';
+
+	const bar = document.querySelector<HTMLElement>('.site-header');
+	const lens = document.querySelector<SVGFilterElement>('#liquid-lens');
+	if (bar && lens) startLiquidGlass(bar, lens);
+</script>
+
+<style is:global>
+	.glass-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+	/* The liquid glass of the Just a Thanks menu bar: clear, soft and rich, with a bright rim on the
+	   edge the light comes from. */
+	.site-header[data-glass] {
+		border-color: transparent;
+		background: rgb(255 255 255 / 0.48);
+		box-shadow:
+			inset 1.2px 1.2px 0 -0.2px rgb(255 255 255 / 0.85),
+			inset -1px -1px 0 -0.2px rgb(255 255 255 / 0.45),
+			inset 0 0 14px rgb(255 255 255 / 0.18),
+			0 10px 28px -12px rgb(0 0 0 / 0.4);
+		backdrop-filter: blur(2px) saturate(1.7) brightness(1.06);
+		-webkit-backdrop-filter: blur(2px) saturate(1.7) brightness(1.06);
+		transition: background-color 0.3s;
+	}
+	:root[data-theme="dark"] .site-header[data-glass] {
+		background: rgb(26 26 26 / 0.48);
+	}
+	/* Chromium bends what passes under the rim through the lens map. */
+	.site-header[data-glass="lens"] {
+		backdrop-filter: url(#liquid-lens) brightness(1.06);
+	}
+	/* Over dark content the bar turns dark and its words light, as small glass does. */
+	.site-header[data-glass][data-tone="dark"] {
+		background: rgb(16 8 18 / 0.4);
+	}
+	.site-header[data-tone="dark"] :is(.brand, .nav-links a, .icon-btn, .nav-search:not([data-open]) .nav-search-field) {
+		color: #fff;
+	}
+	.site-header[data-tone="dark"] :is(.nav-links a, .icon-btn, .nav-search:not([data-open]) .nav-search-field):hover,
+	.site-header[data-tone="dark"] .nav-links a[aria-current="page"] {
+		color: #fff;
+		background: rgb(255 255 255 / 0.16);
+	}
+	/* The photo under the bar only tinted the frosted glass. Clear glass would show it as a smudge. */
+	.nav-aura:has(+ .site-header[data-glass]) { display: none; }
+	@media (prefers-reduced-transparency: reduce) {
+		.site-header[data-glass] {
+			background: var(--bg);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+	}
+</style>
