@@ -756,30 +756,6 @@ pre.block, .prose pre {
 }
 .site-header .gutter, .site-header .rail { display: none; }
 
-/* The pill is frosted glass, but at the top of the page it has nothing behind it
-   to refract. This lays the profile photo just under the bar: invisible on its own,
-   it only reads as the colour the glass picks up and blurs. */
-.header-wrap > .site-header { z-index: 1; }
-.nav-aura {
-  position: absolute;
-  top: 1.05rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(calc(100% - 3rem), calc(var(--container) - 1rem));
-  height: 3.4rem;
-  border-radius: 999px;
-  background-size: cover;
-  background-position: center 35%;
-  background-repeat: no-repeat;
-  filter: blur(6px) saturate(1.5);
-  opacity: 0.5;
-  z-index: 0;
-  pointer-events: none;
-  -webkit-mask-image: radial-gradient(120% 100% at 18% 50%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 78%);
-  mask-image: radial-gradient(120% 100% at 18% 50%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 78%);
-}
-:root[data-theme="dark"] .nav-aura { opacity: 0.38; filter: blur(6px) saturate(1.3) brightness(0.85); }
-@media (max-width: 720px) { .nav-aura { height: 3.1rem; } }
 .site-header .hold { max-width: none; }
 @media (min-width: 720px) { .nav { padding: 0 1rem; } }
 .brand { font-family: var(--font-body); color: var(--text-strong); font-weight: 700; font-size: 1.15rem; letter-spacing: 0; }
