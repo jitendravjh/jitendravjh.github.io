@@ -751,7 +751,6 @@ pre.block, .prose pre {
   border-radius: 999px;
   background: var(--nav-bg);
   backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
   border-bottom: 1px solid var(--header-border);
 }

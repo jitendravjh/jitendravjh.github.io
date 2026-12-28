@@ -29,4 +29,8 @@ export default defineConfig({
 	build: {
 		inlineStylesheets: 'always',
 	},
+	vite: {
+		// adds -webkit-backdrop-filter, which Safari needs before version 18
+		build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4'] },
+	},
 });
