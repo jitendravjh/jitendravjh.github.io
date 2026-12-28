@@ -342,6 +342,10 @@ a.cell:hover h3 { color: var(--link); }
 .poster-frame { margin: 6px 6px 12px; }
 .poster-frame img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
 
+/* project pictures stay black and white until pointed at */
+.project-img { filter: grayscale(1); transition: filter 0.25s ease; }
+.cell:hover .project-img, .cell:focus-within .project-img, a.cell:focus-visible .project-img { filter: none; }
+
 /* each generated poster comes in a light and a dark cut */
 .poster-dark { display: none !important; }
 :root[data-theme="dark"] .poster-dark { display: block !important; }
@@ -679,6 +683,19 @@ pre.block, .prose pre {
   .mobile-nav { display: none; }
 }
 
+@media (max-width: 639px) {
+  .cards.compact > .cell {
+    display: grid; grid-template-columns: 6.75rem minmax(0, 1fr); gap: 4px 18px; padding: 18px 24px; align-content: start;
+  }
+  .compact .cell > :first-child { grid-row: 1 / span 2; }
+  .compact .poster-frame { margin: 0 0 6px; height: fit-content; }
+  .compact .cell .meta { align-self: end; }
+  .compact article.cell h3 { font-size: 1.02rem; overflow-wrap: anywhere; }
+  .compact .cell .links { grid-column: 1 / -1; }
+  .compact .cell p { grid-column: 1 / -1; font-size: 0.88rem; line-height: 1.5; }
+  .compact .more { display: none; }
+}
+
 @media (min-width: 640px) {
   .gutter { width: 24px; }
   .band { --node-horizontal-offset: 20.5px; }
@@ -782,6 +799,7 @@ pre.block, .prose pre {
 .button.secondary:hover { border-color: var(--accent); color: var(--accent); }
 
 /* cards sit on the offset surface and lift on hover */
+.cards { background: var(--panel); }
 .cards > .cell { background: var(--panel); transition: background 0.15s ease; }
 a.cell:hover { background: var(--hover); }
 a.cell:hover h3, .cell h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }

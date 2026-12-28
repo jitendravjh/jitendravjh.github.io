@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Band from '../components/Band.astro';
+import ProjectImage from '../components/ProjectImage.astro';
 import Icon from '../components/Icon.astro';
 import { CONTACT, CV_PDF, CV_URL, GITHUB_PROFILE, INTRO, SOCIAL_LINKS } from '../consts';
 import { url } from '../utils/paths';
@@ -160,15 +161,10 @@ const jsonLd = {
 				<a class="button secondary" href={url('/projects')}>All projects</a>
 			</div>
 		</div>
-		<div class="cards three">
+		<div class="cards three compact">
 			{selectedWork.map((item) => (
 				<a class="cell" href={url(`/projects#${item.id}`)}>
-					<div class="frame poster-frame">
-						<div class="framed">
-							<img class="poster-light" src={url(`/projects/${item.id}-light.png`)} alt="" loading="lazy" width="1200" height="630" />
-							<img class="poster-dark" src={url(`/projects/${item.id}.png`)} alt="" loading="lazy" width="1200" height="630" />
-						</div>
-					</div>
+					<ProjectImage id={item.id} sizes="(min-width: 860px) 250px, (min-width: 640px) 45vw, 112px" />
 					<span class="meta">{item.tag}</span>
 					<h3>{item.title}</h3>
 					<p>{item.desc}</p>

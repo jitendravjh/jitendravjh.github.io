@@ -90,16 +90,33 @@ const TONE_EVERY = 120;
 /** Each picture's pixels, small, read once it has loaded. A picture from another site cannot be read. */
 const probes = new WeakMap<HTMLImageElement, ImageData | null>();
 
+/** The copy on this site of a picture shown from another one, fetched when the bar first meets it. */
+const copies = new WeakMap<HTMLImageElement, HTMLImageElement>();
+let onCopy = () => {};
+
+function readable(img: HTMLImageElement) {
+	if (!img.dataset.saved) return img;
+	let copy = copies.get(img);
+	if (!copy) {
+		copy = new Image();
+		copy.onload = () => onCopy();
+		copy.src = img.dataset.saved;
+		copies.set(img, copy);
+	}
+	return copy;
+}
+
 function probeOf(img: HTMLImageElement) {
 	if (probes.has(img)) return probes.get(img) ?? null;
-	if (!img.complete || !img.naturalWidth) return null;
+	const pic = readable(img);
+	if (!pic.complete || !pic.naturalWidth) return null;
 	let data: ImageData | null = null;
 	try {
 		const c = document.createElement('canvas');
 		c.width = 48;
-		c.height = Math.max(1, Math.round((48 * img.naturalHeight) / img.naturalWidth));
+		c.height = Math.max(1, Math.round((48 * pic.naturalHeight) / pic.naturalWidth));
 		const g = c.getContext('2d', { willReadFrequently: true });
-		g?.drawImage(img, 0, 0, c.width, c.height);
+		g?.drawImage(pic, 0, 0, c.width, c.height);
 		data = g?.getImageData(0, 0, c.width, c.height) ?? null;
 	} catch {
 		data = null;
@@ -201,6 +218,7 @@ export function startLiquidGlass(bar: HTMLElement, lens: SVGFilterElement) {
 			tone();
 		}, TONE_EVERY);
 	};
+	onCopy = toneSoon;
 	addEventListener('scroll', toneSoon, { passive: true });
 	addEventListener('load', toneSoon);
 	new MutationObserver(toneSoon).observe(root, { attributes: true, attributeFilter: ['data-theme'] });

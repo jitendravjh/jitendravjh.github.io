@@ -1,12 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Band from '../components/Band.astro';
+import ProjectImage from '../components/ProjectImage.astro';
 import { SITE_TITLE } from '../consts';
 import projectsData from '../data/projects.json';
-import { url } from '../utils/paths';
 
 // ordered by impact rather than by date, the data file is curated most significant first
-const projects = projectsData;
+const sections = [
+	{ title: 'Apps & games', projects: projectsData.filter((p) => p.status !== 'Open Source') },
+	{ title: 'Open source', projects: projectsData.filter((p) => p.status === 'Open Source') },
+];
 ---
 
 <Base title={`Projects | ${SITE_TITLE}`} description="Apps, games, and open-source work by Jitendra Verma.">
@@ -19,38 +22,38 @@ const projects = projectsData;
 		</header>
 	</Band>
 
-	<Band nodes="b" seed={23}>
-		<div class="cards two">
-			{projects.map((project) => {
-				const main = project.links[0];
-				return (
-					<article class="cell" id={project.id}>
-						<a href={main?.href ?? `#${project.id}`} target={main ? '_blank' : undefined} rel={main ? 'noopener noreferrer' : undefined} tabindex="-1" aria-label={project.title}>
-							<div class="frame poster-frame">
-								<div class="framed">
-									<img class="poster-light" src={url(`/projects/${project.id}-light.png`)} alt="" loading="lazy" width="1200" height="630" />
-									<img class="poster-dark" src={url(`/projects/${project.id}.png`)} alt="" loading="lazy" width="1200" height="630" />
+	{sections.map((section, i) => (
+		<Band nodes="b" seed={23 + i * 24}>
+			<div class="sec-head">
+				<h2 class="h2">{section.title}</h2>
+			</div>
+			<div class="cards three compact">
+				{section.projects.map((project) => {
+					const main = project.links[0];
+					return (
+						<article class="cell" id={project.id}>
+							<a href={main?.href ?? `#${project.id}`} target={main ? '_blank' : undefined} rel={main ? 'noopener noreferrer' : undefined} tabindex="-1" aria-label={project.title}>
+								<ProjectImage id={project.id} sizes="(min-width: 860px) 250px, (min-width: 640px) 45vw, 112px" />
+							</a>
+							<span class="meta">{project.status} · {project.year}</span>
+							<h3>
+								{main ? <a href={main.href} target="_blank" rel="noopener noreferrer">{project.title}</a> : project.title}
+							</h3>
+							<p>{project.description}</p>
+							{project.tech && <p class="tech">{project.tech}</p>}
+							{project.links.length > 0 && (
+								<div class="links">
+									{project.links.map((link, i) => (
+										<a class:list={['button small', i === 0 ? 'primary' : 'secondary']} href={link.href} target="_blank" rel="noopener noreferrer">
+											{link.label} &#8599;
+										</a>
+									))}
 								</div>
-							</div>
-						</a>
-						<span class="meta">{project.status} · {project.year}</span>
-						<h3>
-							{main ? <a href={main.href} target="_blank" rel="noopener noreferrer">{project.title}</a> : project.title}
-						</h3>
-						<p>{project.description}</p>
-						{project.tech && <p class="tech">{project.tech}</p>}
-						{project.links.length > 0 && (
-							<div class="links">
-								{project.links.map((link, i) => (
-									<a class:list={['button small', i === 0 ? 'primary' : 'secondary']} href={link.href} target="_blank" rel="noopener noreferrer">
-										{link.label} &#8599;
-									</a>
-								))}
-							</div>
-						)}
-					</article>
-				);
-			})}
-		</div>
-	</Band>
+							)}
+						</article>
+					);
+				})}
+			</div>
+		</Band>
+	))}
 </Base>
