@@ -10,8 +10,8 @@ export async function getStaticPaths() {
 
     // Base static pages
     const staticPages: OgPage[] = [
-        // the card already signs off with "Portfolio / Jitendra Verma", so the
-        // headline and pill carry something else
+        // the card already signs off with the name, so the headline and pill
+        // carry something else
         { route: 'og', title: SITE_HANDLE, subtitle: 'Software Developer' },
         { route: 'projects', title: 'Projects', subtitle: 'Selected Work' },
         { route: 'blog', title: 'Blog', subtitle: 'Writing' },
@@ -25,7 +25,7 @@ export async function getStaticPaths() {
     }));
 
     // Each image is rendered twice so the poster's accent can follow the site
-    // theme: `<name>.png` is the dark/yellow one (also what social previews get)
+    // theme: `<name>.png` is the dark one (also what social previews get)
     // and `<name>-light.png` is the green one shown in light mode.
     return [...staticPages, ...blogPages].flatMap((page) =>
         (['dark', 'light'] as const).map((theme) => ({

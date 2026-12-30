@@ -77,7 +77,7 @@ const current = (s: string) => (s === section || (s === 'blog' && (section === '
 		document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
 			const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
 			root.dataset.theme = next;
-			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0f0f10' : '#fbfaf7');
+			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#1b1f0f' : '#fbfcee');
 			try {
 				localStorage.setItem('theme', next);
 			} catch {}
@@ -161,7 +161,7 @@ const current = (s: string) => (s === section || (s === 'blog' && (section === '
 	   edge the light comes from. */
 	.site-header[data-glass] {
 		border-color: transparent;
-		background: rgb(255 255 255 / 0.6);
+		background: rgb(251 252 238 / 0.68);
 		box-shadow:
 			inset 1.2px 1.2px 0 -0.2px rgb(255 255 255 / 0.85),
 			inset -1px -1px 0 -0.2px rgb(255 255 255 / 0.45),
@@ -172,7 +172,7 @@ const current = (s: string) => (s === section || (s === 'blog' && (section === '
 		transition: background-color 0.3s;
 	}
 	:root[data-theme="dark"] .site-header[data-glass] {
-		background: rgb(15 15 16 / 0.6);
+		background: rgb(27 31 15 / 0.65);
 	}
 	/* Chromium bends what passes under the rim through the lens map. */
 	.site-header[data-glass="lens"] {
@@ -180,10 +180,10 @@ const current = (s: string) => (s === section || (s === 'blog' && (section === '
 	}
 	/* Over dark content the bar turns dark and its words light, as small glass does. */
 	.site-header[data-glass][data-tone="dark"] {
-		background: rgb(16 8 18 / 0.4);
+		background: rgb(27 31 15 / 0.6);
 	}
 	.site-header[data-tone="dark"] :is(.brand, .nav-links a, .icon-btn, .nav-search:not([data-open]) .nav-search-field) {
-		color: #fff;
+		color: var(--ivory);
 	}
 	.site-header[data-tone="dark"] :is(.icon-btn, .nav-search:not([data-open]) .nav-search-field):hover {
 		color: var(--accent-ink);

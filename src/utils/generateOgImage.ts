@@ -1,6 +1,7 @@
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { html } from 'satori-html';
+import { SITE_HANDLE, SITE_TITLE } from '../consts';
 
 // Every page is rendered twice (dark + light) from the same text, so the two
 // renders would otherwise fetch the same two fonts twice.
@@ -34,22 +35,34 @@ function loadGoogleFont(font: string, text: string) {
 // are no help: ultrahtml does not decode them, so `&lt;` would draw literally.
 const plain = (value: string) => value.replace(/[<>]/g, '');
 
-// Each cut matches the theme it is shown in: ink on white for light, white on
-// near-black for dark.
+// Each cut matches the theme it is shown in: ivory and drab dark brown, with celtic blue
+// and vanilla from the same matcha palette.
 const ACCENT = {
     light: {
-        solid: '#000000', soft: 'rgba(0, 0, 0, 0.06)',
-        bg: '#ffffff', title: '#000000', name: '#000000', muted: '#747474',
-        tileText: '#ffffff',
+        bg: '#FBFCEE', title: '#343B1B', muted: '#636A45', dots: '#D3DCAF',
+        pill: '#F6E6A5', rule: '#3971B8',
     },
     dark: {
-        solid: '#ffffff', soft: 'rgba(255, 255, 255, 0.10)',
-        bg: '#1a1a1a', title: '#ffffff', name: '#ffffff', muted: '#b3b3b3',
-        tileText: '#000000',
+        bg: '#1B1F0F', title: '#FBFCEE', muted: '#A9B086', dots: '#3D4520',
+        pill: 'rgba(246, 230, 165, 0.14)', rule: '#F6E6A5',
     },
 } as const;
 
+const BLUE = '#3971B8';
+const VANILLA = '#F6E6A5';
+
+// the favicon's JV, for the badge
+const MONOGRAM = `data:image/svg+xml;base64,${Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M11 8v12.5a3.6 3.6 0 0 1-6.6 2M16.5 8 22 23.5 27.5 8" fill="none" stroke="${VANILLA}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+).toString('base64')}`;
+
 export type OgTheme = keyof typeof ACCENT;
+
+// satori does not tile gradients, so the footer's dot grid is drawn as its own image
+const dotGrid = (color: string) =>
+    `data:image/svg+xml;base64,${Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><pattern id="d" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="16" r="2" fill="${color}"/></pattern><rect width="1200" height="630" fill="url(#d)"/></svg>`,
+    ).toString('base64')}`;
 
 // 1040px of width fits roughly 21 characters a line at 88px, and the block is
 // three lines tall, so longer titles step down instead of running past it.
@@ -64,38 +77,49 @@ export async function generateOgImage(
     const accent = ACCENT[theme];
     const safeTitle = plain(title);
     const safeSubtitle = plain(subtitle);
-    const textToLoad = safeTitle + safeSubtitle + "Jitendra Verma Portfolio ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@";
-    const [fontDataRegular, fontDataBold] = await Promise.all([
-        loadGoogleFont("Nunito", textToLoad),
-        loadGoogleFont("Nunito:wght@700", textToLoad),
+    const site = new URL(import.meta.env.SITE).host;
+    // the home card's headline is the handle itself, set like the footer's
+    const isHandle = safeTitle === SITE_HANDLE;
+    const textToLoad = safeTitle + safeSubtitle + safeSubtitle.toUpperCase() + SITE_TITLE + SITE_HANDLE + site;
+    const [sansMedium, sansExtraBold, monoSemiBold, monoBold] = await Promise.all([
+        loadGoogleFont("Plus+Jakarta+Sans:wght@500", textToLoad),
+        loadGoogleFont("Plus+Jakarta+Sans:wght@800", textToLoad),
+        loadGoogleFont("JetBrains+Mono:wght@600", textToLoad),
+        loadGoogleFont("JetBrains+Mono:wght@700", textToLoad),
     ]);
 
+    // satori paints absolute elements last, so the content is the layer above the dots
     const markupString = `
-        <div style="background-color: ${accent.bg}; width: 100%; height: 100%; display: flex; flex-direction: column; font-family: 'Nunito';">
-            <div style="display: flex; flex-direction: column; justify-content: space-between; padding: 80px; flex: 1;">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <div style="display: flex; align-items: center; padding: 12px 28px; background-color: ${accent.soft}; border-radius: 999px; border: 2px solid ${accent.solid};">
-                        <span style="color: ${accent.solid}; font-size: 26px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;">
-                            ${safeSubtitle}
-                        </span>
+        <div style="background-color: ${accent.bg}; width: 100%; height: 100%; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans';">
+            <img src="${dotGrid(accent.dots)}" width="1200" height="630" />
+            <div style="position: absolute; top: 0; left: 0; width: 1200px; height: 630px; display: flex; flex-direction: column;">
+                <div style="display: flex; flex-direction: column; justify-content: space-between; padding: 72px 80px; flex: 1;">
+                    <div style="display: flex;">
+                        <div style="display: flex; align-items: center; padding: 12px 26px; background-color: ${accent.pill}; border-radius: 999px; border: 2px solid ${accent.rule};">
+                            <div style="display: flex; width: 14px; height: 14px; margin-right: 16px; background-color: ${BLUE}; border-radius: 4px;"></div>
+                            <span style="font-family: 'JetBrains Mono'; color: ${accent.title}; font-size: 24px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;">${safeSubtitle}</span>
+                        </div>
                     </div>
-                </div>
 
-                <div style="display: flex; color: ${accent.title}; font-size: ${titleSize(safeTitle)}px; font-weight: 700; line-height: 1.14; letter-spacing: -0.02em; max-width: 1040px; max-height: 330px; overflow: hidden;">
-                    ${safeTitle}
-                </div>
+                    <div style="display: flex; font-family: '${isHandle ? 'JetBrains Mono' : 'Plus Jakarta Sans'}'; color: ${accent.title}; font-size: ${isHandle ? 112 : titleSize(safeTitle)}px; font-weight: ${isHandle ? 700 : 800}; line-height: 1.14; letter-spacing: -0.02em; max-width: 1040px; max-height: 330px; overflow: hidden;">
+                        ${safeTitle}
+                    </div>
 
-                <div style="display: flex; justify-content: space-between; align-items: flex-end;">
-                    <div style="display: flex; flex-direction: column;">
-                        <span style="color: ${accent.muted}; font-size: 28px; font-weight: 400;">Portfolio</span>
-                        <span style="color: ${accent.name}; font-size: 34px; font-weight: 700;">Jitendra Verma</span>
-                    </div>
-                    <div style="display: flex; align-items: center; justify-content: center; width: 84px; height: 84px; background-color: ${accent.solid}; border-radius: 22px;">
-                        <span style="color: ${accent.tileText}; font-size: 46px; font-weight: 700;">@</span>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center;">
+                            <div style="display: flex; align-items: center; justify-content: center; width: 84px; height: 84px; margin-right: 24px; background-color: ${BLUE}; border-radius: 20px;">
+                                <img src="${MONOGRAM}" width="84" height="84" />
+                            </div>
+                            <div style="display: flex; flex-direction: column;">
+                                <span style="color: ${accent.title}; font-size: 32px; font-weight: 500;">${SITE_TITLE}</span>
+                                <span style="font-family: 'JetBrains Mono'; color: ${accent.muted}; font-size: 24px; font-weight: 600;">${site}</span>
+                            </div>
+                        </div>
+                        ${isHandle ? '' : `<span style="font-family: 'JetBrains Mono'; color: ${accent.title}; font-size: 30px; font-weight: 700;">${SITE_HANDLE}</span>`}
                     </div>
                 </div>
+                <div style="display: flex; height: 16px; background-color: ${BLUE}; width: 100%;"></div>
             </div>
-            <div style="display: flex; height: 16px; background-color: ${accent.solid}; width: 100%;"></div>
         </div>
     `;
 
@@ -103,8 +127,10 @@ export async function generateOgImage(
         width: 1200,
         height: 630,
         fonts: [
-            { name: "Nunito", data: fontDataRegular, weight: 400, style: "normal" },
-            { name: "Nunito", data: fontDataBold, weight: 700, style: "normal" }
+            { name: "Plus Jakarta Sans", data: sansMedium, weight: 500, style: "normal" },
+            { name: "Plus Jakarta Sans", data: sansExtraBold, weight: 800, style: "normal" },
+            { name: "JetBrains Mono", data: monoSemiBold, weight: 600, style: "normal" },
+            { name: "JetBrains Mono", data: monoBold, weight: 700, style: "normal" }
         ],
     });
 
