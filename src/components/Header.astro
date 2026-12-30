@@ -12,43 +12,38 @@ const section = Astro.url.pathname.replace(base, '').split('/').filter(Boolean)[
 const links = [
 	{ href: url('/projects'), label: 'Projects', section: 'projects' },
 	{ href: url('/blog'), label: 'Blog', section: 'blog' },
+	{ href: url('/#about'), label: 'About', section: 'about' },
 ];
 const current = (s: string) => (s === section || (s === 'blog' && (section === 'tags' || section === 'archive')) ? 'page' : undefined);
 ---
 
 <div class="header-wrap">
-	<header class="band site-header">
-		<i class="node bl"></i><i class="node br"></i>
-		<span class="gutter"></span>
-		<span class="rail"></span>
-		<div class="hold">
-			<i class="node bl"></i><i class="node br"></i>
-			<nav class="nav" aria-label="Main">
-				<a class="brand" href={url('/')}>
-					<Image class="brand-avatar" src={profileImg} alt="" width={48} height={48} loading="eager" />
-					<span>{SITE_HANDLE}</span>
-				</a>
-				<div class="nav-right">
-					<div class="nav-links">
-						{links.map((l) => <a href={l.href} aria-current={current(l.section)}>{l.label}</a>)}
-					</div>
-					<Search id="nav-search-desktop" />
-					<a class="icon-btn nav-github" href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-						<Icon name="github" />
-					</a>
-					<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
-						<Icon name="sun" class="sun-icon" />
-						<Icon name="moon" class="moon-icon" />
-					</button>
-					<a class="button primary nav-cta" href={url(CV_URL)} data-resume-pdf={url(CV_PDF)}>Resume</a>
-					<button class="icon-btn menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
-						<Icon name="menu" />
-					</button>
-				</div>
-			</nav>
+	<header class="site-header">
+	<nav class="nav" aria-label="Main">
+		<a class="brand" href={url('/')}>
+			<Image class="brand-avatar" src={profileImg} alt="" width={48} height={48} loading="eager" />
+			<span>{SITE_HANDLE}</span>
+		</a>
+		<div class="nav-right">
+			<div class="nav-links">
+				<span class="nav-pill" aria-hidden="true"></span>
+				{links.map((l) => <a href={l.href} aria-current={current(l.section)}>{l.label}</a>)}
+			</div>
+			<Search id="nav-search-desktop" />
+			<a class="icon-btn nav-github" href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+				<Icon name="github" />
+			</a>
+			<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+				<Icon name="sun" class="sun-icon" />
+				<Icon name="moon" class="moon-icon" />
+			</button>
+			<a class="button primary nav-cta" href={url(CV_URL)} data-resume-pdf={url(CV_PDF)}>Resume</a>
+			<button class="icon-btn menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
+				<Icon name="menu" class="open-icon" />
+				<Icon name="close" class="close-icon" />
+			</button>
 		</div>
-		<span class="rail"></span>
-		<span class="gutter right"></span>
+	</nav>
 	</header>
 	<svg class="glass-defs" width="0" height="0" aria-hidden="true">
 		<filter
@@ -82,7 +77,7 @@ const current = (s: string) => (s === section || (s === 'blog' && (section === '
 		document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
 			const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
 			root.dataset.theme = next;
-			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#1a1a1a' : '#ffffff');
+			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0f0f10' : '#fbfaf7');
 			try {
 				localStorage.setItem('theme', next);
 			} catch {}
@@ -97,6 +92,9 @@ const current = (s: string) => (s === section || (s === 'blog' && (section === '
 		toggle?.addEventListener('click', (e) => {
 			e.stopPropagation();
 			setMenu(menu.hidden);
+		});
+		menu?.addEventListener('click', (e) => {
+			if (e.target.closest('a')) setMenu(false);
 		});
 		document.addEventListener('click', (e) => {
 			if (!menu.hidden && !menu.contains(e.target)) setMenu(false);
@@ -126,6 +124,31 @@ const current = (s: string) => (s === section || (s === 'blog' && (section === '
 <script>
 	import { startLiquidGlass } from '../utils/liquidGlass';
 
+	// one highlight slides to whichever link is hovered or focused, and rests on the current page
+	const nav = document.querySelector<HTMLElement>('.nav-links');
+	const pill = nav?.querySelector<HTMLElement>('.nav-pill');
+	if (nav && pill) {
+		const items = [...nav.querySelectorAll<HTMLAnchorElement>('a')];
+		const current = () => items.find((a) => a.hasAttribute('aria-current'));
+		const light = (link?: HTMLAnchorElement) => {
+			for (const a of items) a.classList.toggle('is-lit', a === link);
+			pill.style.opacity = link ? '1' : '0';
+			if (!link) return;
+			pill.style.width = `${link.offsetWidth}px`;
+			pill.style.transform = `translateX(${link.offsetLeft}px)`;
+		};
+		for (const a of items) {
+			a.addEventListener('pointerenter', () => light(a));
+			a.addEventListener('focus', () => light(a));
+		}
+		nav.addEventListener('pointerleave', () => light(current()));
+		nav.addEventListener('focusout', () => light(current()));
+		nav.classList.add('has-pill');
+		light(current());
+		// the links change size when the font arrives or the window crosses the phone breakpoint
+		new ResizeObserver(() => light(current())).observe(nav);
+	}
+
 	const bar = document.querySelector<HTMLElement>('.site-header');
 	const lens = document.querySelector<SVGFilterElement>('#liquid-lens');
 	if (bar && lens) startLiquidGlass(bar, lens);
@@ -138,7 +161,7 @@ const current = (s: string) => (s === section || (s === 'blog' && (section === '
 	   edge the light comes from. */
 	.site-header[data-glass] {
 		border-color: transparent;
-		background: rgb(255 255 255 / 0.48);
+		background: rgb(255 255 255 / 0.6);
 		box-shadow:
 			inset 1.2px 1.2px 0 -0.2px rgb(255 255 255 / 0.85),
 			inset -1px -1px 0 -0.2px rgb(255 255 255 / 0.45),
@@ -149,7 +172,7 @@ const current = (s: string) => (s === section || (s === 'blog' && (section === '
 		transition: background-color 0.3s;
 	}
 	:root[data-theme="dark"] .site-header[data-glass] {
-		background: rgb(26 26 26 / 0.48);
+		background: rgb(15 15 16 / 0.6);
 	}
 	/* Chromium bends what passes under the rim through the lens map. */
 	.site-header[data-glass="lens"] {
@@ -162,10 +185,12 @@ const current = (s: string) => (s === section || (s === 'blog' && (section === '
 	.site-header[data-tone="dark"] :is(.brand, .nav-links a, .icon-btn, .nav-search:not([data-open]) .nav-search-field) {
 		color: #fff;
 	}
-	.site-header[data-tone="dark"] :is(.nav-links a, .icon-btn, .nav-search:not([data-open]) .nav-search-field):hover,
-	.site-header[data-tone="dark"] .nav-links a[aria-current="page"] {
-		color: #fff;
-		background: rgb(255 255 255 / 0.16);
+	.site-header[data-tone="dark"] :is(.icon-btn, .nav-search:not([data-open]) .nav-search-field):hover {
+		color: var(--accent-ink);
+		background: var(--accent);
+	}
+	.site-header[data-tone="dark"] .nav-links.has-pill a.is-lit {
+		color: var(--accent-ink);
 	}
 	@media (prefers-reduced-transparency: reduce) {
 		.site-header[data-glass] {

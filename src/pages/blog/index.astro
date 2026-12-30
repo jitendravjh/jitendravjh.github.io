@@ -7,26 +7,43 @@ import { SITE_TITLE } from '../../consts';
 import { url } from '../../utils/paths';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const counts = new Map<string, number>();
+for (const tag of posts.flatMap((post) => post.data.tags || [])) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+const topics = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 8);
+
+const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))];
 ---
 
 <Base title={`Blog | ${SITE_TITLE}`} description="Notes, tutorials, and articles on what I'm building." search={false}>
-	<Band nodes="b" seed={5}>
-		<div class="pat grid"></div>
-		<div class="pat glow"></div>
+	<Band>
 		<header class="page-head">
-			<h1 class="h0">Blog</h1>
-			<p>Notes, tutorials, and articles on what I'm building. {posts.length} posts so far.</p>
+			<p class="eyebrow">Writing</p>
+			<h1>Blog</h1>
+			<p>Notes, tutorials, and articles on what I'm building.</p>
 			<div class="head-links" data-pagefind-ignore>
 				<a href={url('/archive')}>Archive</a>
 				<a href={url('/tags')}>Tags</a>
 				<a href={url('/rss.xml')}>RSS</a>
 			</div>
+			<nav class="topics" aria-label="Topics" data-pagefind-ignore>
+				{topics.map(([tag, count]) => (
+					<a class="chip" href={url(`/tags/${tag}`)}>#{tag}<span class="count">{count}</span></a>
+				))}
+			</nav>
 		</header>
 	</Band>
 
-	<Band nodes="b" seed={23}>
+	<Band>
 		<div>
-			{posts.map((post) => <PostRow post={post} />)}
+			{years.map((year) => (
+				<section class="post-year">
+					<h2>{year}</h2>
+					<div>
+						{posts.filter((post) => post.data.pubDate.getFullYear() === year).map((post) => <PostRow post={post} />)}
+					</div>
+				</section>
+			))}
 			{posts.length === 0 && <p class="pager">No posts yet.</p>}
 		</div>
 	</Band>

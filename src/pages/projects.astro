@@ -1,59 +1,53 @@
 ---
 import Base from '../layouts/Base.astro';
 import Band from '../components/Band.astro';
-import ProjectImage from '../components/ProjectImage.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { SITE_TITLE } from '../consts';
 import projectsData from '../data/projects.json';
 
 // ordered by impact rather than by date, the data file is curated most significant first
 const sections = [
-	{ title: 'Apps & games', projects: projectsData.filter((p) => p.status !== 'Open Source') },
-	{ title: 'Open source', projects: projectsData.filter((p) => p.status === 'Open Source') },
+	{ id: 'apps', title: 'Apps & games', projects: projectsData.filter((p) => p.status !== 'Open Source') },
+	{ id: 'open-source', title: 'Open source', projects: projectsData.filter((p) => p.status === 'Open Source') },
 ];
 ---
 
 <Base title={`Projects | ${SITE_TITLE}`} description="Apps, games, and open-source work by Jitendra Verma.">
-	<Band nodes="b" seed={5}>
-		<div class="pat grid"></div>
-		<div class="pat glow"></div>
+	<Band>
 		<header class="page-head">
-			<h1 class="h0">Projects</h1>
+			<p class="eyebrow">Work</p>
+			<h1>Projects</h1>
 			<p>Apps, games, and open-source work I've built - in Flutter, Swift, Rust, Julia, Python, and on the web.</p>
+			<nav class="head-links" aria-label="Sections" data-pagefind-ignore>
+				{sections.map((section) => (
+					<a class="chip" href={`#${section.id}`}>{section.title}</a>
+				))}
+			</nav>
 		</header>
 	</Band>
 
-	{sections.map((section, i) => (
-		<Band nodes="b" seed={23 + i * 24}>
-			<div class="sec-head">
-				<h2 class="h2">{section.title}</h2>
-			</div>
-			<div class="cards three compact">
-				{section.projects.map((project) => {
-					const main = project.links[0];
-					return (
-						<article class="cell" id={project.id}>
-							<a href={main?.href ?? `#${project.id}`} target={main ? '_blank' : undefined} rel={main ? 'noopener noreferrer' : undefined} tabindex="-1" aria-label={project.title}>
-								<ProjectImage id={project.id} sizes="(min-width: 860px) 250px, (min-width: 640px) 45vw, 112px" />
-							</a>
-							<span class="meta">{project.status} · {project.year}</span>
-							<h3>
-								{main ? <a href={main.href} target="_blank" rel="noopener noreferrer">{project.title}</a> : project.title}
-							</h3>
-							<p>{project.description}</p>
-							{project.tech && <p class="tech">{project.tech}</p>}
-							{project.links.length > 0 && (
-								<div class="links">
-									{project.links.map((link, i) => (
-										<a class:list={['button small', i === 0 ? 'primary' : 'secondary']} href={link.href} target="_blank" rel="noopener noreferrer">
-											{link.label} &#8599;
-										</a>
-									))}
-								</div>
-							)}
-						</article>
-					);
-				})}
-			</div>
+	{sections.map((section) => (
+		<Band>
+			<section id={section.id}>
+				<div class="sec-head">
+					<h2>{section.title}</h2>
+				</div>
+				<div class="project-grid">
+					{section.projects.map((project) => (
+						<ProjectCard
+							id={project.id}
+							title={project.title}
+							meta={`${project.status} · ${project.year}`}
+							desc={project.description}
+							tech={project.tech}
+							links={project.links}
+							href={project.links[0]?.href}
+							sizes="(min-width: 1080px) 360px, (min-width: 640px) 45vw, 92vw"
+							anchor
+						/>
+					))}
+				</div>
+			</section>
 		</Band>
 	))}
 </Base>

@@ -25,12 +25,10 @@ const { posts } = Astro.props;
 ---
 
 <Base title={`Posts tagged "${tag}" | ${SITE_TITLE}`} description={`Articles tagged ${tag}.`} search={false}>
-	<Band nodes="b" seed={5}>
-		<div class="pat grid"></div>
-		<div class="pat glow"></div>
+	<Band>
 		<header class="page-head">
-			<p class="label">Tag</p>
-			<h1 class="h0">#{tag}</h1>
+			<p class="eyebrow">Tag</p>
+			<h1>#{tag}</h1>
 			<p>{posts.length} {posts.length === 1 ? 'post' : 'posts'} on this topic.</p>
 			<div class="head-links" data-pagefind-ignore>
 				<a href={url('/tags')}>All tags</a>
@@ -39,8 +37,8 @@ const { posts } = Astro.props;
 		</header>
 	</Band>
 
-	<Band nodes="b" seed={23}>
-		<div>
+	<Band>
+		<div class="post-list">
 			{posts.map((post) => <PostRow post={post} />)}
 		</div>
 	</Band>

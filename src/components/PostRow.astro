@@ -14,14 +14,17 @@ const away = externalUrl ? { target: '_blank', rel: 'noopener noreferrer' } : {}
 ---
 
 <article class="post-row">
+	<div class="post-meta">
+		<FormattedDate date={pubDate} />
+		{externalUrl && <span class="src">{source || 'External'} &#8599;</span>}
+	</div>
 	<div class="post-body">
-		<div class="post-meta">
-			<FormattedDate date={pubDate} />
-			{externalUrl && <span class="src">{source || 'External'} &#8599;</span>}
-			{tags?.map((tag) => <a href={url(`/tags/${tag}`)}>#{tag}</a>)}
-		</div>
-		<h2><a href={href} {...away}>{title}</a></h2>
+		<h3><a href={href} {...away}>{title}</a></h3>
 		<p>{description}</p>
-		<a class="more" href={href} {...away}>{externalUrl ? `Read on ${source || 'the site'}` : 'Read article'} &rarr;</a>
+		{tags && (
+			<div class="post-tags">
+				{tags.map((tag) => <a href={url(`/tags/${tag}`)}>#{tag}</a>)}
+			</div>
+		)}
 	</div>
 </article>
