@@ -1,10 +1,17 @@
 ---
 import Band from './Band.astro';
 import Icon from './Icon.astro';
+import badge from '../assets/justathanks-badge.svg?raw';
 import { CV_PDF, CV_URL, SITE_HANDLE, SOCIAL_LINKS } from '../consts';
 import { url } from '../utils/paths';
 
 const year = new Date().getFullYear();
+
+const SOCIAL = ['X', 'Instagram', 'Medium'];
+const LINK_COLUMNS = [
+	{ title: 'Connect', links: SOCIAL_LINKS.filter((link) => !SOCIAL.includes(link.label)) },
+	{ title: 'Social', links: SOCIAL_LINKS.filter((link) => SOCIAL.includes(link.label)) },
+];
 ---
 
 <Band class="site-footer">
@@ -12,6 +19,9 @@ const year = new Date().getFullYear();
 		<div class="footer-about">
 			<h2>Jitendra Verma</h2>
 			<p>Software developer working with Flutter, Swift, Rust, Julia, Python, and modern web tech.</p>
+			<a class="thanks-badge" aria-label="Send me a thanks on Just a Thanks" href="https://justathanks.com/jitendravjh" target="_blank" rel="noopener noreferrer">
+				<Fragment set:html={badge} />
+			</a>
 		</div>
 		<nav class="footer-col" aria-label="Site">
 			<h3>Site</h3>
@@ -29,21 +39,23 @@ const year = new Date().getFullYear();
 				<li><a href={url('/rss.xml')}>RSS</a></li>
 			</ul>
 		</nav>
-		<nav class="footer-col" aria-label="Connect">
-			<h3>Connect</h3>
-			<ul>
-				{SOCIAL_LINKS.map((link) => {
-					const mail = link.href.startsWith('mailto:');
-					return (
-						<li>
-							<a href={link.href} target={mail ? undefined : '_blank'} rel={mail ? undefined : 'noopener noreferrer'}>
-								{link.label}{!mail && <span class="ext">&#8599;</span>}
-							</a>
-						</li>
-					);
-				})}
-			</ul>
-		</nav>
+		{LINK_COLUMNS.map(({ title, links }) => (
+			<nav class="footer-col" aria-label={title}>
+				<h3>{title}</h3>
+				<ul>
+					{links.map((link) => {
+						const mail = link.href.startsWith('mailto:');
+						return (
+							<li>
+								<a href={link.href} target={mail ? undefined : '_blank'} rel={mail ? undefined : 'noopener noreferrer'}>
+									{link.label}{!mail && <span class="ext">&#8599;</span>}
+								</a>
+							</li>
+						);
+					})}
+				</ul>
+			</nav>
+		))}
 	</div>
 	<div class="wordmark" aria-hidden="true" data-pagefind-ignore>
 		{[...SITE_HANDLE].map((letter, i) => <span style={`--i: ${i}`}>{letter}</span>)}
