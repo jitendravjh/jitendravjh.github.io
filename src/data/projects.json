@@ -1,7 +1,6 @@
 [
   {
     "id": "justathanks",
-    "image": "https://justathanks.com/og/default.jpg",
     "title": "Just a Thanks",
     "description": "Co-founded a page where people thank creators with a note and a payment of their choice, by UPI or card, from India or abroad. Creators can also offer memberships and open a shop.",
     "year": 2026,
@@ -15,7 +14,6 @@
   },
   {
     "id": "ghdeck",
-    "image": "https://ghdeck.jitendravjh.in/og.png",
     "title": "ghdeck - GitHub Terminal Dashboard",
     "description": "All your GitHub PRs and issues in one terminal list, with conflicts, failing CI and pending reviews flagged on each row. A SQLite cache opens it instantly. Runs on macOS, Linux and Windows.",
     "year": 2026,
@@ -52,7 +50,6 @@
   },
   {
     "id": "reaktor",
-    "image": "https://thecodechaos.github.io/reaktor/og/index.png",
     "title": "Reaktor - Chain Reaction Strategy Game",
     "description": "A 2-6 player strategy game for one shared device, with multiple board sizes and custom-painted chain-reaction animations. Game state is managed with Riverpod.",
     "year": 2026,
@@ -99,7 +96,6 @@
   },
   {
     "id": "omi-contrib",
-    "image": "https://www.omi.me/cdn/shop/files/omi-social-preview-1200x630.jpg",
     "title": "Backend, Web & App Fixes - Omi",
     "description": "Work on Omi, an AI wearable: fixes across the Python backend, the React web app and the Flutter app, and a local test tool for app webhooks in the Python CLI.",
     "year": 2026,
@@ -115,7 +111,6 @@
   },
   {
     "id": "screenpipe-contrib",
-    "image": "https://screenpipe.com/og",
     "title": "Live Transcription & Cache Fixes - Screenpipe",
     "description": "Moved live meeting transcription in Screenpipe onto its own task, taking a two-minute meeting from 3,677 dropped audio frames to zero. Also made Clear Cache remove transcripts left on disk.",
     "year": 2026,
@@ -131,7 +126,6 @@
   },
   {
     "id": "tesseract-contrib",
-    "image": "https://docs.pasteurlabs.ai/projects/tesseract-core/latest/_static/social-card.png",
     "title": "Differentiable Runtime Fixes - tesseract-core",
     "description": "Fixed six bugs in the Python runtime of tesseract-core, Pasteur Labs' toolkit for differentiable scientific computing, in gradient paths, array encoding and schemas.",
     "year": 2026,
@@ -147,7 +141,6 @@
   },
   {
     "id": "sciml-contrib",
-    "image": "https://sciml.ai/assets/SciMLGitHubPreview.png",
     "title": "Differential Equation & Solver Work - SciML",
     "description": "Added two exponential Runge-Kutta pairs to OrdinaryDiffEq.jl, fixed solver bugs in LinearSolve.jl and SciMLSensitivity.jl, and completed a SciML grant to update the AdaptiveSDE benchmarks.",
     "year": 2026,
@@ -163,7 +156,6 @@
   },
   {
     "id": "firefox-ios-contrib",
-    "image": "https://www.firefox.com/media/img/firefox/flare/og.png",
     "title": "Bookmarks & Breach Alerts - Firefox for iOS",
     "description": "Bookmarks moved to another folder in Firefox for iOS now land at the end instead of the top, and a debug option shows mock breach alerts for testing.",
     "year": 2026,
@@ -210,7 +202,6 @@
   },
   {
     "id": "shiv-shakti-textile",
-    "image": "https://shivshaktitextile-online.vercel.app/opengraph-image",
     "title": "Shiv Shakti Textile - E-Commerce Website",
     "description": "A responsive textile e-commerce platform with product browsing, EmailJS-powered order notifications, and streamlined customer communication.",
     "year": 2025,

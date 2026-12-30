@@ -1,7 +1,6 @@
 ---
 import type { ImageMetadata } from 'astro';
-import { getImage, Image } from 'astro:assets';
-import projects from '../data/projects.json';
+import { Image } from 'astro:assets';
 
 interface Props {
 	id: string;
@@ -12,19 +11,10 @@ const { id, sizes } = Astro.props;
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.jpg', { eager: true });
 const image = images[`../assets/projects/${id}.jpg`];
 if (!image) throw new Error(`No picture for ${id} in src/assets/projects`);
-
-// A project with a preview image on its own site shows that one, so it stays current.
-// The saved picture takes over when the link fails.
-const live = projects.find((p) => p.id === id)?.image;
-const saved = live && (await getImage({ src: image.default, width: 640 })).src;
 ---
 
 <div class="frame poster-frame">
 	<div class="framed">
-		{live ? (
-			<img class="project-img" src={live} data-saved={saved} onerror={'this.onerror=null;this.src=this.dataset.saved'} alt="" loading="lazy" decoding="async" width="1200" height="630" />
-		) : (
-			<Image class="project-img" src={image.default} alt="" widths={[320, 640, 960]} sizes={sizes} />
-		)}
+		<Image class="project-img" src={image.default} alt="" widths={[320, 640, 960]} sizes={sizes} />
 	</div>
 </div>
