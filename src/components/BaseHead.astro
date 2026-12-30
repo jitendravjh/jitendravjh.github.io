@@ -65,7 +65,8 @@ const imageUrl = typeof image === 'string'
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="google-site-verification" content="UTlYvpET8RMryubJxU2s-mghNEICAZhgNYrGNfChiUM" />
-<link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+<!-- browsers keep a favicon by its address, so bump the number when it changes -->
+<link rel="icon" type="image/svg+xml" href={`${url('/favicon.svg')}?v=3`} />
 <link rel="sitemap" href={url('/sitemap-index.xml')} />
 <link
 	rel="alternate"
