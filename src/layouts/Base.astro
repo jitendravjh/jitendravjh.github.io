@@ -23,11 +23,25 @@ const { title = SITE_TITLE, description = SITE_DESCRIPTION, search = true, jsonL
 		{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
 	</head>
 	<body>
-		<div class="noise"></div>
+		<a class="skip" href="#main">Skip to content</a>
 		<Header />
-		<main data-pagefind-body={search ? '' : undefined}>
+		<main id="main" data-pagefind-body={search ? '' : undefined}>
 			<slot />
 		</main>
 		<Footer />
+		<script>
+			// hover glows are drawn where the pointer is
+			document.addEventListener(
+				'pointermove',
+				(e) => {
+					const el = (e.target as Element).closest?.<HTMLElement>('.site-footer, .project, .contrib');
+					if (!el) return;
+					const box = el.getBoundingClientRect();
+					el.style.setProperty('--mx', `${e.clientX - box.left}px`);
+					el.style.setProperty('--my', `${e.clientY - box.top}px`);
+				},
+				{ passive: true },
+			);
+		</script>
 	</body>
 </html>

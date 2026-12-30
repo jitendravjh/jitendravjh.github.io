@@ -1,0 +1,51 @@
+---
+import ProjectImage from './ProjectImage.astro';
+import { url } from '../utils/paths';
+
+interface Props {
+	id: string;
+	title: string;
+	meta: string;
+	desc: string;
+	tech?: string;
+	links: { label: string; href: string }[];
+	/** Where the picture and title lead. */
+	href?: string;
+	sizes: string;
+	anchor?: boolean;
+	featured?: boolean;
+}
+
+const { id, title, meta, desc, tech, links, href, sizes, anchor = false, featured = false } = Astro.props;
+const external = (link: string) => /^https?:/.test(link);
+const away = (link: string) => (external(link) ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+---
+
+<article class:list={['card', 'project', { featured }]} id={anchor ? id : undefined}>
+	{href ? (
+		<a class="shot" href={url(href)} {...away(href)} tabindex="-1" aria-hidden="true">
+			<ProjectImage id={id} sizes={sizes} />
+		</a>
+	) : (
+		<div class="shot"><ProjectImage id={id} sizes={sizes} /></div>
+	)}
+	<div class="card-body">
+		<span class="meta">{meta}</span>
+		<h3>{href ? <a href={url(href)} {...away(href)}>{title}</a> : title}</h3>
+		<p>{desc}</p>
+		{tech && (
+			<ul class="stack" aria-label="Built with">
+				{tech.split(',').map((t) => <li>{t.trim()}</li>)}
+			</ul>
+		)}
+		{links.length > 0 && (
+			<div class="links">
+				{links.map((link) => (
+					<a class="text-link" href={url(link.href)} {...away(link.href)}>
+						{link.label}<span aria-hidden="true">{external(link.href) ? ' ↗' : ' →'}</span>
+					</a>
+				))}
+			</div>
+		)}
+	</div>
+</article>

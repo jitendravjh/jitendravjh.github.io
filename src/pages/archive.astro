@@ -23,11 +23,9 @@ const years = Object.keys(grouped).map(Number).sort((a, b) => b - a);
 ---
 
 <Base title={`Archive | ${SITE_TITLE}`} description="Every post, in the order it was written." search={false}>
-	<Band nodes="b" seed={5}>
-		<div class="pat grid"></div>
-		<div class="pat glow"></div>
+	<Band>
 		<header class="page-head">
-			<h1 class="h0">Archive</h1>
+			<h1>Archive</h1>
 			<p>A chronological list of all published blog posts.</p>
 			<div class="head-links" data-pagefind-ignore>
 				<a href={url('/blog')}>All posts</a>
@@ -36,11 +34,11 @@ const years = Object.keys(grouped).map(Number).sort((a, b) => b - a);
 		</header>
 	</Band>
 
-	<Band nodes="b" seed={23}>
+	<Band>
 		<div>
 			{years.map((year) => (
 				<section class="year">
-					<h2 class="h2">{year}</h2>
+					<h2>{year}</h2>
 					<div>
 						{Object.entries(grouped[year]).map(([month, monthPosts]) => (
 							<div class="month">

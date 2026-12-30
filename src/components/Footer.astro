@@ -1,38 +1,35 @@
 ---
 import Band from './Band.astro';
 import Icon from './Icon.astro';
-import { CV_PDF, CV_URL, FOOTER_CREDIT, SOCIAL_LINKS } from '../consts';
+import { CV_PDF, CV_URL, SITE_HANDLE, SOCIAL_LINKS } from '../consts';
 import { url } from '../utils/paths';
 
 const year = new Date().getFullYear();
 ---
 
-<Band class="site-footer" nodes="t" seed={91}>
-	<div class="noise"></div>
+<Band class="site-footer">
 	<div class="footer-grid">
-		<div class="footer-col footer-about">
-			<h3>Jitendra Verma &copy; <span data-year>{year}</span></h3>
-			<hr />
+		<div class="footer-about">
+			<h2>Jitendra Verma</h2>
 			<p>Software developer working with Flutter, Swift, Rust, Julia, Python, and modern web tech.</p>
-			<p><a href={FOOTER_CREDIT.sourceUrl} target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>
 		</div>
-		<div class="footer-col">
+		<nav class="footer-col" aria-label="Site">
 			<h3>Site</h3>
 			<ul>
 				<li><a href={url('/projects')}>Projects</a></li>
 				<li><a href={url('/blog')}>Blog</a></li>
 				<li><a href={url(CV_URL)} data-resume-pdf={url(CV_PDF)}>Resume</a></li>
 			</ul>
-		</div>
-		<div class="footer-col">
+		</nav>
+		<nav class="footer-col" aria-label="Writing">
 			<h3>Writing</h3>
 			<ul>
 				<li><a href={url('/archive')}>Archive</a></li>
 				<li><a href={url('/tags')}>Tags</a></li>
 				<li><a href={url('/rss.xml')}>RSS</a></li>
 			</ul>
-		</div>
-		<div class="footer-col">
+		</nav>
+		<nav class="footer-col" aria-label="Connect">
 			<h3>Connect</h3>
 			<ul>
 				{SOCIAL_LINKS.map((link) => {
@@ -46,43 +43,59 @@ const year = new Date().getFullYear();
 					);
 				})}
 			</ul>
-		</div>
+		</nav>
 	</div>
-	<div class="engrave" aria-hidden="true">
-		<div class="engrave-art">
-			<svg viewBox="0 30 1026 149" fill="none">
-				<text x="513" y="147" text-anchor="middle">@jitendravjh</text>
-			</svg>
-		</div>
+	<div class="wordmark" aria-hidden="true" data-pagefind-ignore>
+		{[...SITE_HANDLE].map((letter, i) => <span style={`--i: ${i}`}>{letter}</span>)}
+	</div>
+	<div class="footer-base">
+		<span>&copy; <span data-year>{year}</span> Jitendra Verma</span>
+		<a href="#main">Back to top &uarr;</a>
 	</div>
 </Band>
 
 
 <dialog id="author-modal" class="author-modal" aria-labelledby="modal-name">
-	<button class="icon-btn close" type="button" data-close aria-label="Close"><Icon name="close" /></button>
-	<div class="who">
-		<img id="modal-avatar" src="" alt="" />
-		<div>
-			<h3 id="modal-name"></h3>
-			<span class="label" id="modal-title"></span>
-		</div>
+	<div class="am-banner">
+		<button class="icon-btn close" type="button" data-close aria-label="Close"><Icon name="close" /></button>
 	</div>
-	<p id="modal-bio"></p>
-	<div class="socials" id="modal-socials"></div>
+	<div class="am-body">
+		<img id="modal-avatar" src="" alt="" />
+		<h3 id="modal-name"></h3>
+		<span class="label" id="modal-title"></span>
+		<p id="modal-bio"></p>
+		<div class="am-links" id="modal-socials"></div>
+	</div>
 </dialog>
 
 <template id="modal-icons">
-	<a data-kind="website" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Website"><Icon name="globe" /></a>
-	<a data-kind="github" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
-	<a data-kind="linkedin" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
-	<a data-kind="google_scholar" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><Icon name="doc" /></a>
-	<a data-kind="email" class="icon-btn" aria-label="Email"><Icon name="mail" /></a>
+	<a data-kind="website" target="_blank" rel="noopener noreferrer"><Icon name="globe" />Website</a>
+	<a data-kind="github" target="_blank" rel="noopener noreferrer"><Icon name="github" />GitHub</a>
+	<a data-kind="linkedin" target="_blank" rel="noopener noreferrer"><Icon name="linkedin" />LinkedIn</a>
+	<a data-kind="google_scholar" target="_blank" rel="noopener noreferrer"><Icon name="doc" />Google Scholar</a>
+	<a data-kind="email"><Icon name="mail" />Email</a>
 </template>
 
 <script>
 	// the year is baked in at build time and the site only rebuilds on push, so fix it up on load
 	for (const el of document.querySelectorAll('[data-year]')) {
 		el.textContent = String(new Date().getFullYear());
+	}
+
+	// the giant name lifts and lights up under the pointer
+	const footer = document.querySelector<HTMLElement>('.site-footer');
+	const letters = [...document.querySelectorAll<HTMLElement>('.wordmark span')];
+	if (footer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		footer.addEventListener('pointermove', (e) => {
+			for (const letter of letters) {
+				const box = letter.getBoundingClientRect();
+				const distance = Math.hypot(e.clientX - box.left - box.width / 2, e.clientY - box.top - box.height / 2);
+				letter.style.setProperty('--p', Math.max(0, 1 - distance / (box.width * 2.2)).toFixed(3));
+			}
+		});
+		footer.addEventListener('pointerleave', () => {
+			for (const letter of letters) letter.style.removeProperty('--p');
+		});
 	}
 
 	type Member = {
@@ -105,7 +118,7 @@ const year = new Date().getFullYear();
 	};
 
 	const fallback = (name: string) => {
-		const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#111111"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-family="Georgia, serif" font-size="80" fill="#fff">${initials(name)}</text></svg>`;
+		const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#111111"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-family="sans-serif" font-size="80" fill="#fff">${initials(name)}</text></svg>`;
 		return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 	};
 

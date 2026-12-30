@@ -2,9 +2,10 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Band from '../components/Band.astro';
-import ProjectImage from '../components/ProjectImage.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import Icon from '../components/Icon.astro';
 import { CONTACT, CV_PDF, CV_URL, GITHUB_PROFILE, INTRO, SOCIAL_LINKS } from '../consts';
+import projectsData from '../data/projects.json';
 import { url } from '../utils/paths';
 import { profileImg } from '../utils/profileImage';
 
@@ -16,7 +17,7 @@ const selectedWork: { title: string; tag: string; desc: string; id: string }[] =
 		title: 'Just a Thanks',
 		id: 'justathanks',
 		tag: 'React · TypeScript',
-		desc: 'Co-founded a page where people thank creators with a note and a payment of their choice, by UPI or card, from India or abroad in 120+ countries.',
+		desc: 'Co-founded a page where people thank creators with a note and a payment of their choice, by UPI or card, from India or abroad.',
 	},
 	{
 		title: 'ghdeck',
@@ -50,49 +51,63 @@ const selectedWork: { title: string; tag: string; desc: string; id: string }[] =
 	},
 ];
 
-const contributions: { title: string; tech: string; desc: string; href: string }[] = [
+const contributions: { title: string; org: string; tech: string; desc: string; href: string }[] = [
 	{
 		title: 'JuliaGeometry · Meshes.jl',
+		org: 'JuliaGeometry',
 		href: 'https://github.com/JuliaGeometry/Meshes.jl/pulls?q=author:jitendravjh',
 		tech: 'Julia',
 		desc: 'Added polygon clipping, boolean operations and geodesics to the geometry library under the Julia geospatial stack, and fixed meshing and grid bugs.',
 	},
 	{
 		title: 'JuliaEarth · CoordRefSystems.jl',
+		org: 'JuliaEarth',
 		href: 'https://github.com/JuliaEarth/CoordRefSystems.jl/pulls?q=author:jitendravjh',
 		tech: 'Julia',
 		desc: 'Added the Stereographic projection, verified against PROJ, and fixed round-trip accuracy across four others.',
 	},
 	{
 		title: 'Omi',
+		org: 'Omi',
 		href: 'https://github.com/BasedHardware/omi/pulls?q=is:pr+author:jitendravjh+is:merged',
 		tech: 'Python · React · Flutter',
-		desc: 'Fixed bugs across the Python backend, the React web app and the Flutter app of an AI wearable, in 41 merged pull requests.',
+		desc: 'Fixed bugs across the Python backend, the React web app and the Flutter app of an AI wearable.',
 	},
 	{
 		title: 'Screenpipe',
+		org: 'Screenpipe',
 		href: 'https://github.com/screenpipe/screenpipe/pulls?q=author:jitendravjh',
 		tech: 'Rust · TypeScript',
 		desc: 'Fixed audio frame loss in live meeting transcription, and cache clearing that left transcripts on disk.',
 	},
 	{
 		title: 'Pasteur Labs · tesseract-core',
+		org: 'Pasteur Labs',
 		href: 'https://github.com/pasteurlabs/tesseract-core/pulls?q=is:pr+author:jitendravjh',
 		tech: 'Python',
 		desc: 'Fixed gradient path, array encoding and schema bugs in the Python runtime of a toolkit for differentiable scientific computing.',
 	},
 	{
 		title: 'SciML',
+		org: 'SciML',
 		href: 'https://github.com/search?q=org%3ASciML+author%3Ajitendravjh+is%3Amerged&type=pullrequests',
 		tech: 'Julia',
 		desc: 'Added adaptive loss functions to NeuralPDE.jl and exponential Runge-Kutta pairs to OrdinaryDiffEq.jl, fixed solver bugs, and completed a SciML grant.',
 	},
 	{
 		title: 'Mozilla · Firefox for iOS',
+		org: 'Mozilla Firefox',
 		href: 'https://github.com/mozilla-mobile/firefox-ios/pulls?q=is:pr+author:jitendravjh+is:merged',
 		tech: 'Swift',
 		desc: 'Fixed where moved bookmarks land in a folder, and added a debug option for mock breach alerts.',
 	},
+];
+
+const linksFor = (id: string) => projectsData.find((p) => p.id === id)?.links ?? [];
+
+const toolkit = [
+	{ title: 'Code', items: ['Flutter', 'Swift', 'Rust', 'Julia', 'Python', 'TypeScript', 'React'] },
+	{ title: 'Design & creative', items: ['Figma', 'Lightroom', 'DaVinci Resolve'] },
 ];
 
 const jsonLd = {
@@ -109,20 +124,18 @@ const jsonLd = {
 ---
 
 <Base jsonLd={jsonLd}>
-	<Band nodes="b" seed={5}>
-		<div class="pat grid"></div>
-		<div class="pat glow"></div>
+	<Band class="hero-band">
 		<section class="hero">
-			<div>
-				<Image class="hero-avatar" src={profileImg} alt={INTRO.name} width={224} height={224} loading="eager" />
-				<h1 class="h0">{INTRO.name}</h1>
+			<div class="hero-copy">
+				<p class="eyebrow">2026 Computer Science &amp; Engineering graduate</p>
+				<h1>{INTRO.name}</h1>
+				<p class="headline">I build mobile and web apps, and contribute to <mark>open source</mark>.</p>
 				<p class="lead">
 					A software developer working with Flutter, Swift, Rust, Julia, Python, and modern web tech.
 				</p>
-			</div>
-			<div class="hero-actions">
 				<div class="hero-buttons">
-					<a class="button primary" href={url(CV_URL)} data-resume-pdf={url(CV_PDF)}><Icon name="doc" />View résumé</a>
+					<a class="button primary" href="#work">See my work</a>
+					<a class="button secondary" href={url(CV_URL)} data-resume-pdf={url(CV_PDF)}><Icon name="doc" />View résumé</a>
 					<a class="button secondary" href={`mailto:${email}`}><Icon name="mail" />Email me</a>
 				</div>
 				<div class="socials">
@@ -136,87 +149,107 @@ const jsonLd = {
 					})}
 				</div>
 			</div>
+			<div class="hero-photo">
+				<Image src={profileImg} alt={INTRO.name} width={640} height={640} loading="eager" />
+			</div>
+		</section>
+		<section class="proof" aria-label="Open-source contributions">
+			<p>My code is part of</p>
+			<ul>
+				{contributions.map((item) => (
+					<li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.org}</a></li>
+				))}
+			</ul>
 		</section>
 	</Band>
 
-	<Band nodes="b" seed={23}>
-		<section class="split" id="about">
-			<h2 class="h2">What I do</h2>
-			<div class="split-body">
+	<Band>
+		<section id="work">
+			<div class="sec-head">
+				<div>
+					<p class="eyebrow">Selected work</p>
+					<h2>Things I've built</h2>
+					<p>Apps, games, and open-source work I've built - in Flutter, Swift, Rust, Julia, Python, and on the web.</p>
+				</div>
+				<a class="button secondary" href={url('/projects')}>All projects &rarr;</a>
+			</div>
+			<div class="work-grid">
+				{selectedWork.map((item, i) => (
+					<ProjectCard
+						id={item.id}
+						title={item.title}
+						meta={item.tag}
+						desc={item.desc}
+						links={linksFor(item.id)}
+						href={`/projects#${item.id}`}
+						featured={i < 2}
+						sizes={i < 2 ? '(min-width: 800px) 540px, 92vw' : '(min-width: 1080px) 260px, (min-width: 600px) 45vw, 92vw'}
+					/>
+				))}
+			</div>
+		</section>
+	</Band>
+
+	<Band>
+		<section id="open-source">
+			<div class="sec-head">
+				<div>
+					<p class="eyebrow">Open source</p>
+					<h2>Open Source Contributions</h2>
+				</div>
+			</div>
+			<div class="contribs">
+				{contributions.map((item) => (
+					<a class="contrib" href={item.href} target="_blank" rel="noopener noreferrer">
+						<div>
+							<h3>{item.title}</h3>
+							<span class="meta">{item.tech}</span>
+						</div>
+						<p>{item.desc}</p>
+						<span class="arrow" aria-hidden="true">&#8599;</span>
+					</a>
+				))}
+			</div>
+		</section>
+	</Band>
+
+	<Band>
+		<section class="about" id="about">
+			<div>
+				<p class="eyebrow">About</p>
+				<h2>What I do</h2>
 				<p>
 					I'm a 2026 Computer Science &amp; Engineering graduate who builds mobile and web apps, and
 					contributes to open-source Julia, Python and Rust projects.
 				</p>
-			</div>
-		</section>
-	</Band>
-
-	<Band nodes="b" seed={47}>
-		<div class="sec-head">
-			<hgroup>
-				<h2 class="h2">Things I've built</h2>
-				<p>Apps, games, and open-source work I've built - in Flutter, Swift, Rust, Julia, Python, and on the web.</p>
-			</hgroup>
-			<div class="sec-actions">
-				<a class="button secondary" href={url('/projects')}>All projects</a>
-			</div>
-		</div>
-		<div class="cards three compact">
-			{selectedWork.map((item) => (
-				<a class="cell" href={url(`/projects#${item.id}`)}>
-					<ProjectImage id={item.id} sizes="(min-width: 860px) 250px, (min-width: 640px) 45vw, 112px" />
-					<span class="meta">{item.tag}</span>
-					<h3>{item.title}</h3>
-					<p>{item.desc}</p>
-					<span class="more">Details &rarr;</span>
-				</a>
-			))}
-		</div>
-	</Band>
-
-	<Band nodes="b" seed={71}>
-		<div class="sec-head">
-			<hgroup>
-				<h2 class="h2">Open Source Contributions</h2>
-			</hgroup>
-		</div>
-		<div class="rows">
-			{contributions.map((item) => (
-				<a class="row" href={item.href} target="_blank" rel="noopener noreferrer">
-					<div class="row-head">
-						<span class="row-title">{item.title}<span class="ext">&#8599;</span></span>
-						<span class="label">{item.tech}</span>
-					</div>
-					<p>{item.desc}</p>
-				</a>
-			))}
-		</div>
-	</Band>
-
-	<Band nodes="b" seed={157}>
-		<section class="split">
-			<h2 class="h2">Beyond the code</h2>
-			<div class="split-body">
+				<h2>Beyond the code</h2>
 				<p>
 					Outside of code I'm into design and creative tools - Figma, Lightroom, and
 					DaVinci Resolve. I wrote some technical guides for GeeksforGeeks. In 2024, my team was
 					a finalist at the Smart India Hackathon.
 				</p>
 			</div>
+			<div class="toolkit">
+				{toolkit.map((group) => (
+					<div class="card">
+						<h3>{group.title}</h3>
+						<ul class="stack">
+							{group.items.map((item) => <li>{item}</li>)}
+						</ul>
+					</div>
+				))}
+			</div>
 		</section>
 	</Band>
 
-	<Band nodes="b" seed={181}>
-		<div class="pat dots"></div>
-		<section class="split" id="contact">
-			<h2 class="h2">Let's build something</h2>
-			<div class="split-body">
-				<p>Want to build something, or just say hi? I'm always up for a good problem.</p>
-				<div class="cta-actions">
-					<a class="button primary" href={`mailto:${email}`}><Icon name="mail" />{email}</a>
-					<a class="button secondary" href="https://linkedin.com/in/jitendravjh" target="_blank" rel="noopener noreferrer"><Icon name="linkedin" />LinkedIn</a>
-					<a class="button secondary" href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer"><Icon name="github" />GitHub</a>
-				</div>
+	<Band>
+		<section class="contact" id="contact">
+			<h2>Let's build something</h2>
+			<p>Want to build something, or just say hi? I'm always up for a good problem.</p>
+			<div class="cta-actions">
+				<a class="button dark" href={`mailto:${email}`}><Icon name="mail" />{email}</a>
+				<a class="button outline" href="https://linkedin.com/in/jitendravjh" target="_blank" rel="noopener noreferrer"><Icon name="linkedin" />LinkedIn</a>
+				<a class="button outline" href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer"><Icon name="github" />GitHub</a>
 			</div>
 		</section>
 	</Band>

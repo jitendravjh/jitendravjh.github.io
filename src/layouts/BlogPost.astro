@@ -34,15 +34,16 @@ const jsonLd = {
 
 <Base title={title} description={description} jsonLd={jsonLd}>
 	{hasMath && <link slot="head" rel="stylesheet" href={katexCss} />}
-	<Band nodes="b" seed={5}>
-		<div class="post">
+	<Band>
+		<div class:list={['post', { 'has-toc': showToc }]}>
 			<article class="post-main">
 				<header class="post-title">
+					<a class="back" href={url('/blog')} data-pagefind-ignore>&larr; All posts</a>
 					<div class="post-meta">
 						<FormattedDate date={pubDate} />
 						{updatedDate && <span>Updated <FormattedDate date={updatedDate} /></span>}
 					</div>
-					<h1 class="h0">{title}</h1>
+					<h1>{title}</h1>
 					<p class="desc">{description}</p>
 					{authors && authors.length > 0 && (
 						<p class="by">
@@ -60,18 +61,7 @@ const jsonLd = {
 					)}
 				</header>
 
-				<div class="frame post-hero">
-					<div class="framed">
-						{heroImage ? (
-							<Image src={heroImage} alt="" width={832} height={437} />
-						) : (
-							<>
-								<img class="poster-light" src={id ? url(`/blog/${id}-light.png`) : url('/og-light.png')} alt="" loading="lazy" width="1200" height="630" />
-								<img class="poster-dark" src={id ? url(`/blog/${id}.png`) : url('/og.png')} alt="" loading="lazy" width="1200" height="630" />
-							</>
-						)}
-					</div>
-				</div>
+				{heroImage && <Image class="post-hero" src={heroImage} alt="" width={1200} height={630} />}
 
 				{showToc && <TableOfContents headings={headings} mobile />}
 

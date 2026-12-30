@@ -70,7 +70,3 @@ export const SOCIAL_LINKS: ReadonlyArray<{
     icon: 'email',
   },
 ];
-
-export const FOOTER_CREDIT = {
-  sourceUrl: 'https://github.com/jitendravjh/jitendravjh.github.io',
-};
