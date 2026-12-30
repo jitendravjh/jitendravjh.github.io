@@ -1,20 +1,23 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { generateOgImage, type OgTheme } from "../utils/generateOgImage";
-import { SITE_HANDLE } from "../consts";
+import type { OgGraphic } from "../utils/ogGraphics";
+import { INTRO } from "../consts";
 
-type OgPage = { route: string; title: string; subtitle: string };
+type OgPage = { route: string; title: string; subtitle: string; graphic: OgGraphic; lines?: string[] };
+
+const graphicFor = (tags: string[] = []): OgGraphic =>
+    tags.includes('julia') ? 'mesh' : tags.includes('flutter') ? 'phone' : 'blog';
 
 export async function getStaticPaths() {
     const posts = await getCollection('blog');
 
     // Base static pages
     const staticPages: OgPage[] = [
-        // the card already signs off with the name, so the headline and pill
-        // carry something else
-        { route: 'og', title: SITE_HANDLE, subtitle: 'Software Developer' },
-        { route: 'projects', title: 'Projects', subtitle: 'Selected Work' },
-        { route: 'blog', title: 'Blog', subtitle: 'Writing' },
+        // words in [brackets] get the vanilla highlight, as in the home page headline
+        { route: 'og', title: INTRO.name, subtitle: 'Software Developer', graphic: 'home', lines: ['I build mobile and web apps,', 'and contribute to [open source].'] },
+        { route: 'projects', title: 'Projects', subtitle: 'Work', graphic: 'projects', lines: ['Apps, games and', 'open-source work.'] },
+        { route: 'blog', title: 'Blog', subtitle: 'Writing', graphic: 'blog', lines: ['Notes, tutorials and articles', "on what I'm building."] },
     ];
 
     // Dynamic blog posts
@@ -22,22 +25,19 @@ export async function getStaticPaths() {
         route: `blog/${post.id}`,
         title: post.data.title,
         subtitle: 'Blog Post',
+        graphic: graphicFor(post.data.tags),
     }));
 
-    // Each image is rendered twice so the poster's accent can follow the site
-    // theme: `<name>.png` is the dark one (also what social previews get)
-    // and `<name>-light.png` is the green one shown in light mode.
+    // Each card has a dark cut, `<name>.png`, and a light one, `<name>-light.png`,
+    // which is what social previews get.
     return [...staticPages, ...blogPages].flatMap((page) =>
         (['dark', 'light'] as const).map((theme) => ({
             params: { route: theme === 'dark' ? page.route : `${page.route}-light` },
-            props: { title: page.title, subtitle: page.subtitle, theme },
+            props: { ...page, theme },
         })),
     );
 }
 
-export const GET: APIRoute = async ({ props }) => {
-    return new Response(
-        await generateOgImage(props.title as string, props.subtitle as string, props.theme as OgTheme),
-        { headers: { "Content-Type": "image/png" } },
-    );
+export const GET: APIRoute<OgPage & { theme: OgTheme }> = async ({ props }) => {
+    return new Response(await generateOgImage(props), { headers: { "Content-Type": "image/png" } });
 };

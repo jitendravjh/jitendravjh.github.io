@@ -1,7 +1,9 @@
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { html } from 'satori-html';
-import { SITE_HANDLE, SITE_TITLE } from '../consts';
+import sharp from 'sharp';
+import favicon from '../../public/favicon.svg?raw';
+import { GRAPHICS, type OgGraphic } from './ogGraphics';
 
 // Every page is rendered twice (dark + light) from the same text, so the two
 // renders would otherwise fetch the same two fonts twice.
@@ -35,108 +37,105 @@ function loadGoogleFont(font: string, text: string) {
 // are no help: ultrahtml does not decode them, so `&lt;` would draw literally.
 const plain = (value: string) => value.replace(/[<>]/g, '');
 
-// Each cut matches the theme it is shown in: ivory and drab dark brown, with celtic blue
-// and vanilla from the same matcha palette.
-const ACCENT = {
-    light: {
-        bg: '#FBFCEE', title: '#343B1B', muted: '#636A45', dots: '#D3DCAF',
-        pill: '#F6E6A5', rule: '#3971B8',
-    },
-    dark: {
-        bg: '#1B1F0F', title: '#FBFCEE', muted: '#A9B086', dots: '#3D4520',
-        pill: 'rgba(246, 230, 165, 0.14)', rule: '#F6E6A5',
-    },
+// the page's own colours in each theme, see global.css
+const THEME = {
+    light: { bg: '#FBFCEE', title: '#343B1B', text: '#474E2B', dots: '#D3DCAF', pill: '#F6E6A5', rule: '#3971B8', grain: 0.2 },
+    dark: { bg: '#161614', title: '#FBFCEE', text: '#DEDFD3', dots: '#3A3B33', pill: '#2A2A25', rule: '#F6E6A5', grain: 0.4 },
 } as const;
+export type OgTheme = keyof typeof THEME;
 
-const BLUE = '#3971B8';
-const VANILLA = '#F6E6A5';
+const dataUri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 
-// the favicon's JV, for the badge
-const MONOGRAM = `data:image/svg+xml;base64,${Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M11 8v12.5a3.6 3.6 0 0 1-6.6 2M16.5 8 22 23.5 27.5 8" fill="none" stroke="${VANILLA}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-).toString('base64')}`;
+// the page's paper, as shade over the flat colour. Each theme draws it once.
+const drawPaper = (strength: number) => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><filter id="p" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="5"/><feDiffuseLighting lighting-color="white" surfaceScale="1.6"><feDistantLight azimuth="45" elevation="60"/></feDiffuseLighting><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -${strength} 0 0 0 ${strength * 0.93}"/></filter><rect width="1200" height="630" filter="url(#p)"/></svg>`;
+    return `data:image/png;base64,${Buffer.from(new Resvg(svg).render().asPng()).toString('base64')}`;
+};
+const papers = new Map<OgTheme, string>();
+const paper = (theme: OgTheme) => {
+    if (!papers.has(theme)) papers.set(theme, drawPaper(THEME[theme].grain));
+    return papers.get(theme)!;
+};
 
-export type OgTheme = keyof typeof ACCENT;
-
-// satori does not tile gradients, so the footer's dot grid is drawn as its own image
-const dotGrid = (color: string) =>
-    `data:image/svg+xml;base64,${Buffer.from(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><pattern id="d" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="16" r="2" fill="${color}"/></pattern><rect width="1200" height="630" fill="url(#d)"/></svg>`,
-    ).toString('base64')}`;
-
-// 1040px of width fits roughly 21 characters a line at 88px, and the block is
-// three lines tall, so longer titles step down instead of running past it.
+// The words get 600px beside the graphic, so longer titles step down to stay within four lines.
 const titleSize = (title: string) =>
-    title.length <= 34 ? 88 : title.length <= 50 ? 76 : title.length <= 68 ? 64 : 54;
+    title.length <= 16 ? 88 : title.length <= 34 ? 68 : title.length <= 50 ? 58 : title.length <= 68 ? 52 : 48;
 
-export async function generateOgImage(
-    title: string,
-    subtitle: string,
-    theme: OgTheme = 'dark',
-) {
-    const accent = ACCENT[theme];
+// satori has no inline flow, so a line is a row of runs and [words] is the highlighted one
+const line = (text: string) =>
+    `<div style="display: flex; align-items: center;">${text
+        .split(/(\[[^\]]+\])/)
+        .filter(Boolean)
+        .map((run, i) => run.startsWith('[')
+            ? `<span style="padding: 0 8px 2px; margin-left: ${i ? 8 : 0}px; border-radius: 6px; background-color: #F6E6A5; color: #343B1B; font-weight: 800;">${run.slice(1, -1)}</span>`
+            : `<span>${run}</span>`)
+        .join('')}</div>`;
+
+export async function generateOgImage({ title, subtitle, graphic, lines = [], theme }: {
+    title: string;
+    subtitle: string;
+    graphic: OgGraphic;
+    lines?: string[];
+    theme: OgTheme;
+}) {
+    const color = THEME[theme];
     const safeTitle = plain(title);
-    const safeSubtitle = plain(subtitle);
     const site = new URL(import.meta.env.SITE).host;
-    // the home card's headline is the handle itself, set like the footer's
-    const isHandle = safeTitle === SITE_HANDLE;
-    const textToLoad = safeTitle + safeSubtitle + safeSubtitle.toUpperCase() + SITE_TITLE + SITE_HANDLE + site;
-    const [sansMedium, sansExtraBold, monoSemiBold, monoBold] = await Promise.all([
+    const textToLoad = safeTitle + subtitle.toUpperCase() + lines.join('') + site;
+    const [medium, extraBold, mono] = await Promise.all([
         loadGoogleFont("Plus+Jakarta+Sans:wght@500", textToLoad),
         loadGoogleFont("Plus+Jakarta+Sans:wght@800", textToLoad),
         loadGoogleFont("JetBrains+Mono:wght@600", textToLoad),
-        loadGoogleFont("JetBrains+Mono:wght@700", textToLoad),
     ]);
 
-    // satori paints absolute elements last, so the content is the layer above the dots
+    // words on the left, the graphic is placed on the right below
     const markupString = `
-        <div style="background-color: ${accent.bg}; width: 100%; height: 100%; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans';">
-            <img src="${dotGrid(accent.dots)}" width="1200" height="630" />
-            <div style="position: absolute; top: 0; left: 0; width: 1200px; height: 630px; display: flex; flex-direction: column;">
-                <div style="display: flex; flex-direction: column; justify-content: space-between; padding: 72px 80px; flex: 1;">
-                    <div style="display: flex;">
-                        <div style="display: flex; align-items: center; padding: 12px 26px; background-color: ${accent.pill}; border-radius: 999px; border: 2px solid ${accent.rule};">
-                            <div style="display: flex; width: 14px; height: 14px; margin-right: 16px; background-color: ${BLUE}; border-radius: 4px;"></div>
-                            <span style="font-family: 'JetBrains Mono'; color: ${accent.title}; font-size: 24px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;">${safeSubtitle}</span>
-                        </div>
-                    </div>
-
-                    <div style="display: flex; font-family: '${isHandle ? 'JetBrains Mono' : 'Plus Jakarta Sans'}'; color: ${accent.title}; font-size: ${isHandle ? 112 : titleSize(safeTitle)}px; font-weight: ${isHandle ? 700 : 800}; line-height: 1.14; letter-spacing: -0.02em; max-width: 1040px; max-height: 330px; overflow: hidden;">
-                        ${safeTitle}
-                    </div>
-
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div style="display: flex; align-items: center;">
-                            <div style="display: flex; align-items: center; justify-content: center; width: 84px; height: 84px; margin-right: 24px; background-color: ${BLUE}; border-radius: 20px;">
-                                <img src="${MONOGRAM}" width="84" height="84" />
-                            </div>
-                            <div style="display: flex; flex-direction: column;">
-                                <span style="color: ${accent.title}; font-size: 32px; font-weight: 500;">${SITE_TITLE}</span>
-                                <span style="font-family: 'JetBrains Mono'; color: ${accent.muted}; font-size: 24px; font-weight: 600;">${site}</span>
-                            </div>
-                        </div>
-                        ${isHandle ? '' : `<span style="font-family: 'JetBrains Mono'; color: ${accent.title}; font-size: 30px; font-weight: 700;">${SITE_HANDLE}</span>`}
+        <div style="display: flex; width: 100%; height: 100%; font-family: 'Plus Jakarta Sans';">
+            <div style="position: absolute; top: 60px; left: 72px; width: 600px; height: 492px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div style="display: flex;">
+                    <div style="display: flex; align-items: center; padding: 11px 24px; border: 2px solid ${color.rule}; border-radius: 999px; background-color: ${color.pill};">
+                        <div style="display: flex; width: 14px; height: 14px; margin-right: 14px; border-radius: 4px; background-color: #3971B8;"></div>
+                        <span style="font-family: 'JetBrains Mono'; color: ${color.title}; font-size: 22px; font-weight: 600; letter-spacing: 0.08em;">${subtitle.toUpperCase()}</span>
                     </div>
                 </div>
-                <div style="display: flex; height: 16px; background-color: ${BLUE}; width: 100%;"></div>
+                <div style="display: flex; flex-direction: column;">
+                    <div style="display: flex; color: ${color.title}; font-size: ${titleSize(safeTitle)}px; font-weight: 800; line-height: 1.08; letter-spacing: -0.035em;">${safeTitle}</div>
+                    ${lines.length ? `<div style="display: flex; flex-direction: column; margin-top: 22px; color: ${color.text}; font-size: 32px; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em;">${lines.map(line).join('')}</div>` : ''}
+                </div>
+                <div style="display: flex; align-items: center;">
+                    <div style="display: flex; width: 56px; height: 56px;"></div>
+                    <span style="margin-left: 16px; color: ${color.title}; font-size: 28px; font-weight: 800; letter-spacing: -0.01em;">${site}</span>
+                </div>
             </div>
         </div>
     `;
 
-    const svg = await satori(html(markupString), {
+    const words = await satori(html(markupString), {
         width: 1200,
         height: 630,
         fonts: [
-            { name: "Plus Jakarta Sans", data: sansMedium, weight: 500, style: "normal" },
-            { name: "Plus Jakarta Sans", data: sansExtraBold, weight: 800, style: "normal" },
-            { name: "JetBrains Mono", data: monoSemiBold, weight: 600, style: "normal" },
-            { name: "JetBrains Mono", data: monoBold, weight: 700, style: "normal" }
+            { name: "Plus Jakarta Sans", data: medium, weight: 500, style: "normal" },
+            { name: "Plus Jakarta Sans", data: extraBold, weight: 800, style: "normal" },
+            { name: "JetBrains Mono", data: mono, weight: 600, style: "normal" },
         ],
     });
+
+    // The images go in after satori: its markup parser takes seconds on long data URIs.
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630">
+        <rect width="1200" height="630" fill="${color.bg}"/>
+        <image xlink:href="${paper(theme)}" width="1200" height="630"/>
+        <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="16" r="2" fill="${color.dots}"/></pattern>
+        <rect width="1200" height="630" fill="url(#dots)"/>
+        <rect y="614" width="1200" height="16" fill="#3971B8"/>
+        <g transform="translate(702 92)">${GRAPHICS[graphic]}</g>
+        <image xlink:href="${dataUri(favicon)}" x="72" y="496" width="56" height="56"/>
+        ${words}
+    </svg>`;
 
     // satori already emits every glyph as a path, so scanning the machine's fonts
     // only costs time: about 1.3s per poster against 10ms, for the same bytes.
     const resvg = new Resvg(svg, { font: { loadSystemFonts: false } });
     const pngData = resvg.render();
-    return new Uint8Array(pngData.asPng());
+    // the grain makes a full colour PNG about 600 KB, which some apps are slow to show or skip
+    return new Uint8Array(await sharp(pngData.asPng()).png({ palette: true, quality: 90 }).toBuffer());
 }
